@@ -1,0 +1,39 @@
+model_key: t5_base
+display_name: T5-base
+hf_model_id: google-t5/t5-base
+output_root: models/t5_base_sciq
+best_model_dir: models/t5_base_sciq/best_model
+
+dataset:
+  prepared_dir: dataset/processed/question_generation
+  train_split: train
+  validation_split: validation
+  # Test split is strictly excluded during training and checkpoint selection.
+
+training:
+  learning_rate: 0.0003
+  num_train_epochs: 4
+  per_device_train_batch_size: 8
+  per_device_eval_batch_size: 8
+  gradient_accumulation_steps: 2
+  weight_decay: 0.01
+  warmup_ratio: 0.05
+  max_input_length: 512
+  max_target_length: 64
+  precision: fp16
+  seed: 42
+  early_stopping_patience: 2
+  early_stopping_threshold: 0.0
+  eval_strategy: epoch
+  save_strategy: epoch
+  save_total_limit: 2
+  logging_steps: 50
+  metric_for_best_model: eval_loss
+  greater_is_better: false
+  load_best_model_at_end: true
+  predict_with_generate: false
+  generation_num_beams: 4
+
+notes: >
+  Matches baseline T5-small effective batch size (16), epochs (4), and lr (3e-4);
+  adds warmup_ratio=0.05 for 223M parameter stability and saves to an isolated directory.

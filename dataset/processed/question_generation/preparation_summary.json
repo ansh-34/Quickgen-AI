@@ -1,0 +1,26 @@
+{
+  "train": {
+    "initial_records": 11679,
+    "valid_records": 10480,
+    "filtered_missing_or_short": 1198,
+    "filtered_duplicates": 1,
+    "json_path": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\dataset\\processed\\question_generation\\train_prepared.json",
+    "csv_path": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\dataset\\processed\\question_generation\\train_prepared.csv"
+  },
+  "validation": {
+    "initial_records": 1000,
+    "valid_records": 887,
+    "filtered_missing_or_short": 113,
+    "filtered_duplicates": 0,
+    "json_path": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\dataset\\processed\\question_generation\\validation_prepared.json",
+    "csv_path": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\dataset\\processed\\question_generation\\validation_prepared.csv"
+  },
+  "test": {
+    "initial_records": 1000,
+    "valid_records": 884,
+    "filtered_missing_or_short": 116,
+    "filtered_duplicates": 0,
+    "json_path": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\dataset\\processed\\question_generation\\test_prepared.json",
+    "csv_path": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\dataset\\processed\\question_generation\\test_prepared.csv"
+  }
+}

@@ -1,0 +1,934 @@
+{
+  "generated_at_utc": "2026-12-02T06:34:58.996867+00:00",
+  "comparison_complete": false,
+  "evaluated_models": [
+    "t5_small"
+  ],
+  "pending_models": [
+    "t5_base",
+    "flan_t5_base",
+    "bart_base"
+  ],
+  "status_note": "Preliminary Baseline Report Only: candidate models ['t5_base', 'flan_t5_base', 'bart_base'] are pending Stage 3 training and checkpoint evaluation. No overall winning model can be declared yet.",
+  "environment": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "python_version": "3.11.9",
+    "torch_version": "2.15.0+cpu",
+    "transformers_version": "5.22.1",
+    "cuda_available": false,
+    "device_count": 0,
+    "cpu_count": 4
+  },
+  "shared_contract": {
+    "prompt_template": "generate question: context: {context} answer: {answer}",
+    "decoding_settings": {
+      "max_input_length": 512,
+      "max_new_tokens": 64,
+      "num_beams": 4,
+      "early_stopping": true,
+      "no_repeat_ngram_size": 2,
+      "length_penalty": 1.0,
+      "do_sample": false
+    }
+  },
+  "dataset_integrity": {
+    "prepared_dir": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\dataset\\processed\\question_generation",
+    "is_schema_valid": true,
+    "has_missing_values": false,
+    "has_cross_split_triplet_overlap": false,
+    "has_cross_split_context_answer_overlap": true,
+    "has_cross_split_question_overlap": true,
+    "split_stats": {
+      "train": {
+        "split": "train",
+        "file_path": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\dataset\\processed\\question_generation\\train_prepared.json",
+        "num_rows": 10480,
+        "empty_context": 0,
+        "empty_answer": 0,
+        "empty_question": 0,
+        "prompt_format_mismatches": 0,
+        "duplicate_triplets": 0,
+        "duplicate_context_answer": 6,
+        "duplicate_questions": 63
+      },
+      "validation": {
+        "split": "validation",
+        "file_path": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\dataset\\processed\\question_generation\\validation_prepared.json",
+        "num_rows": 887,
+        "empty_context": 0,
+        "empty_answer": 0,
+        "empty_question": 0,
+        "prompt_format_mismatches": 0,
+        "duplicate_triplets": 0,
+        "duplicate_context_answer": 0,
+        "duplicate_questions": 0
+      },
+      "test": {
+        "split": "test",
+        "file_path": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\dataset\\processed\\question_generation\\test_prepared.json",
+        "num_rows": 884,
+        "empty_context": 0,
+        "empty_answer": 0,
+        "empty_question": 0,
+        "prompt_format_mismatches": 0,
+        "duplicate_triplets": 0,
+        "duplicate_context_answer": 0,
+        "duplicate_questions": 0
+      }
+    },
+    "cross_split_overlaps": [
+      {
+        "split_a": "train",
+        "split_b": "validation",
+        "exact_triplet_overlap": 0,
+        "context_answer_overlap": 1,
+        "question_text_overlap": 11,
+        "context_text_overlap": 1,
+        "sample_overlapping_questions": [
+          "the end of a pine tree branch bears the male cones that produce what?",
+          "vertebrates evolved from primitive forms of which creature?",
+          "what does urine leave the body through?",
+          "what forms a barrier between the cytoplasm and the environment outside the cell?",
+          "what is a type of plant tissue consisting of undifferentiated cells that can continue to divide and differentiate?",
+          "what is defined as the ability to cause changes in matter?",
+          "what is the main element in organic compounds?",
+          "what is the most important element to life?",
+          "what is the process in which cells make proteins called?",
+          "what is the simplest life cycle?"
+        ]
+      },
+      {
+        "split_a": "train",
+        "split_b": "test",
+        "exact_triplet_overlap": 0,
+        "context_answer_overlap": 0,
+        "question_text_overlap": 6,
+        "context_text_overlap": 2,
+        "sample_overlapping_questions": [
+          "what are the two most common silicates?",
+          "what forms when nitrogen and oxygen combine at high temperatures?",
+          "what is the most important source of electromagnetic waves on earth?",
+          "what makes up the dense outer layer of bones?",
+          "what term is used to describe the development of new technology?",
+          "where does most of the earth's energy come from?"
+        ]
+      },
+      {
+        "split_a": "validation",
+        "split_b": "test",
+        "exact_triplet_overlap": 0,
+        "context_answer_overlap": 0,
+        "question_text_overlap": 0,
+        "context_text_overlap": 0,
+        "sample_overlapping_questions": []
+      }
+    ],
+    "notes": [
+      "Existing prepared splits are loaded strictly read-only without modifying source files.",
+      "Zero exact (context, answer, question) triplet duplicates exist across splits.",
+      "Detected shared normalized (context, answer) pairs across splits despite distinct questions; all models should be evaluated on the exact same frozen splits and overlaps reported transparently.",
+      "Detected shared normalized question strings across different contexts between splits; report both full test-split metrics and zero-question-overlap sensitivity if needed."
+    ]
+  },
+  "baseline_dataset_alignment": {
+    "prepared_dir": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\dataset\\processed\\question_generation",
+    "processed_dir": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\dataset\\processed",
+    "splits": {
+      "train": {
+        "prepared_rows": 10480,
+        "csv_rows": 10417,
+        "csv_exists": true,
+        "csv_subset_of_prepared": true,
+        "shared_triplets": 10417,
+        "prepared_only_triplets": 63,
+        "csv_only_triplets": 0
+      },
+      "validation": {
+        "prepared_rows": 887,
+        "csv_rows": 887,
+        "csv_exists": true,
+        "csv_subset_of_prepared": true,
+        "shared_triplets": 887,
+        "prepared_only_triplets": 0,
+        "csv_only_triplets": 0
+      },
+      "test": {
+        "prepared_rows": 884,
+        "csv_rows": 884,
+        "csv_exists": true,
+        "csv_subset_of_prepared": true,
+        "shared_triplets": 884,
+        "prepared_only_triplets": 0,
+        "csv_only_triplets": 0
+      }
+    }
+  },
+  "baseline_provenance": {
+    "exists": true,
+    "baseline_dir": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\models\\t5_sciq_finetuned\\best_model",
+    "files": [
+      "config.json",
+      "generation_config.json",
+      "model.safetensors",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "training_args.bin"
+    ],
+    "weights_sha256_prefix": "68874b0fd7f75092",
+    "config": {
+      "architectures": [
+        "T5ForConditionalGeneration"
+      ],
+      "classifier_dropout": 0.0,
+      "d_ff": 2048,
+      "d_kv": 64,
+      "d_model": 512,
+      "decoder_start_token_id": 0,
+      "dense_act_fn": "relu",
+      "dropout_rate": 0.1,
+      "dtype": "float32",
+      "eos_token_id": 1,
+      "feed_forward_proj": "relu",
+      "initializer_factor": 1.0,
+      "is_decoder": false,
+      "is_encoder_decoder": true,
+      "is_gated_act": false,
+      "layer_norm_epsilon": 1e-06,
+      "model_type": "t5",
+      "n_positions": 512,
+      "num_decoder_layers": 6,
+      "num_heads": 8,
+      "num_layers": 6,
+      "output_past": true,
+      "pad_token_id": 0,
+      "relative_attention_max_distance": 128,
+      "relative_attention_num_buckets": 32,
+      "scale_decoder_outputs": true,
+      "task_specific_params": {
+        "summarization": {
+          "early_stopping": true,
+          "length_penalty": 2.0,
+          "max_length": 200,
+          "min_length": 30,
+          "no_repeat_ngram_size": 3,
+          "num_beams": 4,
+          "prefix": "summarize: "
+        },
+        "translation_en_to_de": {
+          "early_stopping": true,
+          "max_length": 300,
+          "num_beams": 4,
+          "prefix": "translate English to German: "
+        },
+        "translation_en_to_fr": {
+          "early_stopping": true,
+          "max_length": 300,
+          "num_beams": 4,
+          "prefix": "translate English to French: "
+        },
+        "translation_en_to_ro": {
+          "early_stopping": true,
+          "max_length": 300,
+          "num_beams": 4,
+          "prefix": "translate English to Romanian: "
+        }
+      },
+      "tie_word_embeddings": true,
+      "transformers_version": "5.20.2",
+      "use_cache": false,
+      "vocab_size": 32128
+    },
+    "generation_config": {
+      "_from_model_config": true,
+      "decoder_start_token_id": 0,
+      "eos_token_id": 1,
+      "pad_token_id": 0,
+      "transformers_version": "5.20.2"
+    },
+    "training_args_summary": {
+      "output_dir": "/kaggle/working/QuizGen-AI/models/t5_sciq_finetuned/checkpoints",
+      "num_train_epochs": 4,
+      "per_device_train_batch_size": 8,
+      "per_device_eval_batch_size": 8,
+      "gradient_accumulation_steps": 2,
+      "learning_rate": 0.0003,
+      "weight_decay": 0.01,
+      "warmup_steps": 0,
+      "fp16": true,
+      "bf16": false,
+      "seed": 42,
+      "eval_strategy": "epoch",
+      "save_strategy": "epoch",
+      "load_best_model_at_end": true,
+      "metric_for_best_model": "eval_loss"
+    },
+    "trainer_state_present": false,
+    "training_metadata_present": false,
+    "provenance_verified_exact": false,
+    "provenance_limitation": "Verified Kaggle GPU training settings via training_args.bin (4 epochs, lr=3e-4, batch_size=8, grad_accum=2, fp16=True, seed=42), but trainer_state.json and an explicit dataset/split manifest are absent from best_model/. Exact row-level match between Kaggle training inputs and train_prepared.json (10,480) vs processed/train.csv (10,417 subset) cannot be cryptographically proven from checkpoint files alone."
+  },
+  "comparison_manifest": {
+    "dataset_paths": {
+      "prepared_dir": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\dataset\\processed\\question_generation",
+      "processed_dir": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\dataset\\processed",
+      "train_file": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\dataset\\processed\\question_generation\\train_prepared.json",
+      "validation_file": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\dataset\\processed\\question_generation\\validation_prepared.json",
+      "test_file": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\dataset\\processed\\question_generation\\test_prepared.json"
+    },
+    "shared_contract": {
+      "prompt_template": "generate question: context: {context} answer: {answer}",
+      "decoding_settings": {
+        "max_input_length": 512,
+        "max_new_tokens": 64,
+        "num_beams": 4,
+        "early_stopping": true,
+        "no_repeat_ngram_size": 2,
+        "length_penalty": 1.0,
+        "do_sample": false
+      }
+    },
+    "models": {
+      "t5_small": {
+        "key": "t5_small",
+        "display_name": "T5-small (Baseline)",
+        "hf_model_id": "google-t5/t5-small",
+        "family": "t5",
+        "tokenizer_type": "SentencePiece",
+        "output_root": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\models\\t5_sciq_finetuned",
+        "checkpoint_dir": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\models\\t5_sciq_finetuned\\best_model",
+        "is_baseline_readonly": true,
+        "expected_architectures": [
+          "T5ForConditionalGeneration"
+        ],
+        "prompt_template": "generate question: context: {context} answer: {answer}",
+        "training_config": {
+          "learning_rate": 0.0003,
+          "num_train_epochs": 4,
+          "per_device_train_batch_size": 8,
+          "per_device_eval_batch_size": 8,
+          "gradient_accumulation_steps": 2,
+          "weight_decay": 0.01,
+          "warmup_ratio": 0.0,
+          "max_input_length": 512,
+          "max_target_length": 64,
+          "precision": "fp16",
+          "seed": 42,
+          "effective_batch_size": 16
+        },
+        "decoding_settings": {
+          "max_input_length": 512,
+          "max_new_tokens": 64,
+          "num_beams": 4,
+          "early_stopping": true,
+          "no_repeat_ngram_size": 2,
+          "length_penalty": 1.0,
+          "do_sample": false
+        },
+        "config_difference_note": "Pre-existing read-only Kaggle GPU baseline checkpoint (4 epochs, lr=3e-4, batch_size=8, grad_accum=2, warmup_steps=0, fp16=True, seed=42). Exact Kaggle data-filtering provenance beyond training_args.bin is documented as limited."
+      },
+      "t5_base": {
+        "key": "t5_base",
+        "display_name": "T5-base",
+        "hf_model_id": "google-t5/t5-base",
+        "family": "t5",
+        "tokenizer_type": "SentencePiece",
+        "output_root": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\models\\t5_base_sciq",
+        "checkpoint_dir": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\models\\t5_base_sciq\\best_model",
+        "is_baseline_readonly": false,
+        "expected_architectures": [
+          "T5ForConditionalGeneration"
+        ],
+        "prompt_template": "generate question: context: {context} answer: {answer}",
+        "training_config": {
+          "learning_rate": 0.0003,
+          "num_train_epochs": 4,
+          "per_device_train_batch_size": 8,
+          "per_device_eval_batch_size": 8,
+          "gradient_accumulation_steps": 2,
+          "weight_decay": 0.01,
+          "warmup_ratio": 0.05,
+          "max_input_length": 512,
+          "max_target_length": 64,
+          "precision": "fp16",
+          "seed": 42,
+          "effective_batch_size": 16
+        },
+        "decoding_settings": {
+          "max_input_length": 512,
+          "max_new_tokens": 64,
+          "num_beams": 4,
+          "early_stopping": true,
+          "no_repeat_ngram_size": 2,
+          "length_penalty": 1.0,
+          "do_sample": false
+        },
+        "config_difference_note": "Matches baseline T5-small effective batch size (16), epochs (4), and lr (3e-4); uses warmup_ratio=0.05 for larger 223M parameter stability and bf16/fp16 depending on GPU support."
+      },
+      "flan_t5_base": {
+        "key": "flan_t5_base",
+        "display_name": "FLAN-T5-base",
+        "hf_model_id": "google/flan-t5-base",
+        "family": "flan_t5",
+        "tokenizer_type": "SentencePiece",
+        "output_root": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\models\\flan_t5_base_sciq",
+        "checkpoint_dir": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\models\\flan_t5_base_sciq\\best_model",
+        "is_baseline_readonly": false,
+        "expected_architectures": [
+          "T5ForConditionalGeneration"
+        ],
+        "prompt_template": "generate question: context: {context} answer: {answer}",
+        "training_config": {
+          "learning_rate": 0.0001,
+          "num_train_epochs": 4,
+          "per_device_train_batch_size": 8,
+          "per_device_eval_batch_size": 8,
+          "gradient_accumulation_steps": 2,
+          "weight_decay": 0.01,
+          "warmup_ratio": 0.05,
+          "max_input_length": 512,
+          "max_target_length": 64,
+          "precision": "bf16",
+          "seed": 42,
+          "effective_batch_size": 16
+        },
+        "decoding_settings": {
+          "max_input_length": 512,
+          "max_new_tokens": 64,
+          "num_beams": 4,
+          "early_stopping": true,
+          "no_repeat_ngram_size": 2,
+          "length_penalty": 1.0,
+          "do_sample": false
+        },
+        "config_difference_note": "Instruction-tuned FLAN-T5-base uses lr=1e-4 (vs 3e-4 for pre-trained T5) to avoid overwriting instruction priors, and prefers bf16 precision because FLAN-T5 activations can overflow fp16 (falls back to fp32/safe mixed precision if bf16 hardware is unavailable)."
+      },
+      "bart_base": {
+        "key": "bart_base",
+        "display_name": "BART-base",
+        "hf_model_id": "facebook/bart-base",
+        "family": "bart",
+        "tokenizer_type": "Byte-Level BPE",
+        "output_root": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\models\\bart_base_sciq",
+        "checkpoint_dir": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\models\\bart_base_sciq\\best_model",
+        "is_baseline_readonly": false,
+        "expected_architectures": [
+          "BartForConditionalGeneration"
+        ],
+        "prompt_template": "generate question: context: {context} answer: {answer}",
+        "training_config": {
+          "learning_rate": 3e-05,
+          "num_train_epochs": 4,
+          "per_device_train_batch_size": 8,
+          "per_device_eval_batch_size": 8,
+          "gradient_accumulation_steps": 2,
+          "weight_decay": 0.01,
+          "warmup_ratio": 0.05,
+          "max_input_length": 512,
+          "max_target_length": 64,
+          "precision": "fp16",
+          "seed": 42,
+          "effective_batch_size": 16
+        },
+        "decoding_settings": {
+          "max_input_length": 512,
+          "max_new_tokens": 64,
+          "num_beams": 4,
+          "early_stopping": true,
+          "no_repeat_ngram_size": 2,
+          "length_penalty": 1.0,
+          "do_sample": false
+        },
+        "config_difference_note": "BART-base uses standard AdamW transformer lr=3e-5 (vs 3e-4 for T5 relative-bias architecture, which diverges on BART) and Byte-Level BPE special tokens (pad_token_id=1, eos/decoder_start=2) while preserving identical prompt, splits, epochs (4), effective batch size (16), and decoding."
+      }
+    }
+  },
+  "model_statuses": {
+    "t5_small": {
+      "display_name": "T5-small (Baseline)",
+      "checkpoint_dir": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\models\\t5_sciq_finetuned\\best_model",
+      "checkpoint_present": true,
+      "is_baseline_readonly": true,
+      "qg_evaluated_subsets": [
+        "test_full",
+        "test_sensitivity"
+      ],
+      "mcq_evaluated": true,
+      "status": "evaluated",
+      "config_difference_note": "Pre-existing read-only Kaggle GPU baseline checkpoint (4 epochs, lr=3e-4, batch_size=8, grad_accum=2, warmup_steps=0, fp16=True, seed=42). Exact Kaggle data-filtering provenance beyond training_args.bin is documented as limited."
+    },
+    "t5_base": {
+      "display_name": "T5-base",
+      "checkpoint_dir": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\models\\t5_base_sciq\\best_model",
+      "checkpoint_present": false,
+      "is_baseline_readonly": false,
+      "qg_evaluated_subsets": [],
+      "mcq_evaluated": false,
+      "status": "pending_training",
+      "config_difference_note": "Matches baseline T5-small effective batch size (16), epochs (4), and lr (3e-4); uses warmup_ratio=0.05 for larger 223M parameter stability and bf16/fp16 depending on GPU support."
+    },
+    "flan_t5_base": {
+      "display_name": "FLAN-T5-base",
+      "checkpoint_dir": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\models\\flan_t5_base_sciq\\best_model",
+      "checkpoint_present": false,
+      "is_baseline_readonly": false,
+      "qg_evaluated_subsets": [],
+      "mcq_evaluated": false,
+      "status": "pending_training",
+      "config_difference_note": "Instruction-tuned FLAN-T5-base uses lr=1e-4 (vs 3e-4 for pre-trained T5) to avoid overwriting instruction priors, and prefers bf16 precision because FLAN-T5 activations can overflow fp16 (falls back to fp32/safe mixed precision if bf16 hardware is unavailable)."
+    },
+    "bart_base": {
+      "display_name": "BART-base",
+      "checkpoint_dir": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\models\\bart_base_sciq\\best_model",
+      "checkpoint_present": false,
+      "is_baseline_readonly": false,
+      "qg_evaluated_subsets": [],
+      "mcq_evaluated": false,
+      "status": "pending_training",
+      "config_difference_note": "BART-base uses standard AdamW transformer lr=3e-5 (vs 3e-4 for T5 relative-bias architecture, which diverges on BART) and Byte-Level BPE special tokens (pad_token_id=1, eos/decoder_start=2) while preserving identical prompt, splits, epochs (4), effective batch size (16), and decoding."
+    }
+  },
+  "qg_evaluation": {
+    "t5_small": {
+      "test_full": {
+        "model_key": "t5_small",
+        "display_name": "T5-small (Baseline)",
+        "subset_name": "test_full",
+        "total_samples": 24,
+        "evaluated_at_utc": "2026-12-02T06:34:20.246192+00:00",
+        "timing": {
+          "total_inference_seconds": 22.0819,
+          "mean_latency_ms_per_sample": 920.08,
+          "throughput_samples_per_sec": 1.0869
+        },
+        "model_metadata": {
+          "model_key": "t5_small",
+          "display_name": "T5-small (Baseline)",
+          "hf_model_id": "google-t5/t5-small",
+          "family": "t5",
+          "tokenizer_type": "SentencePiece",
+          "architecture": "T5ForConditionalGeneration",
+          "model_type": "t5",
+          "total_params": 60506624,
+          "trainable_params": 0,
+          "vocab_size": 32100,
+          "special_tokens": {
+            "pad_token_id": 0,
+            "eos_token_id": 1,
+            "bos_token_id": null,
+            "decoder_start_token_id": 0
+          },
+          "checkpoint_dir": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\models\\t5_sciq_finetuned\\best_model",
+          "local_files_only": true,
+          "is_baseline_readonly": true,
+          "training_metadata": null,
+          "training_args_summary": {
+            "output_dir": "/kaggle/working/QuizGen-AI/models/t5_sciq_finetuned/checkpoints",
+            "num_train_epochs": 4,
+            "per_device_train_batch_size": 8,
+            "per_device_eval_batch_size": 8,
+            "gradient_accumulation_steps": 2,
+            "learning_rate": 0.0003,
+            "weight_decay": 0.01,
+            "warmup_steps": 0,
+            "fp16": true,
+            "bf16": false,
+            "seed": 42,
+            "eval_strategy": "epoch",
+            "save_strategy": "epoch",
+            "load_best_model_at_end": true,
+            "metric_for_best_model": "eval_loss"
+          },
+          "trainer_state_present": false
+        },
+        "decoding_settings": {
+          "max_input_length": 512,
+          "max_new_tokens": 64,
+          "num_beams": 4,
+          "early_stopping": true,
+          "no_repeat_ngram_size": 2,
+          "length_penalty": 1.0,
+          "do_sample": false
+        },
+        "raw": {
+          "variant": "raw",
+          "total_samples": 24,
+          "bleu_score": 35.62,
+          "rouge_1": 62.97,
+          "rouge_2": 45.34,
+          "rouge_l": 58.55,
+          "exact_match_pct": 8.33,
+          "bert_score_f1": null,
+          "bert_score_available": false,
+          "bert_score_note": "bert_score package is not installed; reported as N/A.",
+          "interrogative_pct": 91.67,
+          "question_mark_pct": 100.0,
+          "grammatical_validity_pct": 91.67,
+          "answer_leakage_pct": 4.17,
+          "context_relevance_pct": 100.0,
+          "mean_context_copy_pct": 81.49,
+          "high_context_copy_pct": 41.67,
+          "quizgen_quality_pass_pct": 91.67,
+          "failure_reason_counts": {
+            "answer_leakage": 1,
+            "answer_question_inconsistent": 1,
+            "declarative_statement": 2
+          }
+        },
+        "processed": {
+          "variant": "processed",
+          "total_samples": 24,
+          "bleu_score": 36.02,
+          "rouge_1": 63.49,
+          "rouge_2": 45.93,
+          "rouge_l": 59.07,
+          "exact_match_pct": 12.5,
+          "bert_score_f1": null,
+          "bert_score_available": false,
+          "bert_score_note": "bert_score package is not installed; reported as N/A.",
+          "interrogative_pct": 91.67,
+          "question_mark_pct": 100.0,
+          "grammatical_validity_pct": 91.67,
+          "answer_leakage_pct": 4.17,
+          "context_relevance_pct": 100.0,
+          "mean_context_copy_pct": 81.49,
+          "high_context_copy_pct": 41.67,
+          "quizgen_quality_pass_pct": 91.67,
+          "failure_reason_counts": {
+            "answer_leakage": 1,
+            "answer_question_inconsistent": 1,
+            "declarative_statement": 2
+          }
+        },
+        "postprocessing_delta": {
+          "grammatical_validity_pct_gain": 0.0,
+          "question_mark_pct_gain": 0.0,
+          "quizgen_quality_pass_pct_gain": 0.0,
+          "bleu_delta": 0.4
+        },
+        "metrics_file": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\outputs\\model_comparison\\metrics\\t5_small_test_full_qg_metrics.json"
+      },
+      "test_sensitivity": {
+        "model_key": "t5_small",
+        "display_name": "T5-small (Baseline)",
+        "subset_name": "test_sensitivity",
+        "total_samples": 23,
+        "evaluated_at_utc": "2026-12-02T06:34:20.951181+00:00",
+        "timing": {
+          "total_inference_seconds": 22.0819,
+          "mean_latency_ms_per_sample": 920.08,
+          "throughput_samples_per_sec": 1.0869
+        },
+        "model_metadata": {
+          "model_key": "t5_small",
+          "display_name": "T5-small (Baseline)",
+          "hf_model_id": "google-t5/t5-small",
+          "family": "t5",
+          "tokenizer_type": "SentencePiece",
+          "architecture": "T5ForConditionalGeneration",
+          "model_type": "t5",
+          "total_params": 60506624,
+          "trainable_params": 0,
+          "vocab_size": 32100,
+          "special_tokens": {
+            "pad_token_id": 0,
+            "eos_token_id": 1,
+            "bos_token_id": null,
+            "decoder_start_token_id": 0
+          },
+          "checkpoint_dir": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\models\\t5_sciq_finetuned\\best_model",
+          "local_files_only": true,
+          "is_baseline_readonly": true,
+          "training_metadata": null,
+          "training_args_summary": {
+            "output_dir": "/kaggle/working/QuizGen-AI/models/t5_sciq_finetuned/checkpoints",
+            "num_train_epochs": 4,
+            "per_device_train_batch_size": 8,
+            "per_device_eval_batch_size": 8,
+            "gradient_accumulation_steps": 2,
+            "learning_rate": 0.0003,
+            "weight_decay": 0.01,
+            "warmup_steps": 0,
+            "fp16": true,
+            "bf16": false,
+            "seed": 42,
+            "eval_strategy": "epoch",
+            "save_strategy": "epoch",
+            "load_best_model_at_end": true,
+            "metric_for_best_model": "eval_loss"
+          },
+          "trainer_state_present": false
+        },
+        "decoding_settings": {
+          "max_input_length": 512,
+          "max_new_tokens": 64,
+          "num_beams": 4,
+          "early_stopping": true,
+          "no_repeat_ngram_size": 2,
+          "length_penalty": 1.0,
+          "do_sample": false
+        },
+        "raw": {
+          "variant": "raw",
+          "total_samples": 23,
+          "bleu_score": 33.96,
+          "rouge_1": 61.36,
+          "rouge_2": 42.96,
+          "rouge_l": 56.75,
+          "exact_match_pct": 4.35,
+          "bert_score_f1": null,
+          "bert_score_available": false,
+          "bert_score_note": "bert_score package is not installed; reported as N/A.",
+          "interrogative_pct": 91.3,
+          "question_mark_pct": 100.0,
+          "grammatical_validity_pct": 91.3,
+          "answer_leakage_pct": 4.35,
+          "context_relevance_pct": 100.0,
+          "mean_context_copy_pct": 81.31,
+          "high_context_copy_pct": 39.13,
+          "quizgen_quality_pass_pct": 91.3,
+          "failure_reason_counts": {
+            "answer_leakage": 1,
+            "answer_question_inconsistent": 1,
+            "declarative_statement": 2
+          }
+        },
+        "processed": {
+          "variant": "processed",
+          "total_samples": 23,
+          "bleu_score": 34.38,
+          "rouge_1": 61.9,
+          "rouge_2": 43.58,
+          "rouge_l": 57.29,
+          "exact_match_pct": 8.7,
+          "bert_score_f1": null,
+          "bert_score_available": false,
+          "bert_score_note": "bert_score package is not installed; reported as N/A.",
+          "interrogative_pct": 91.3,
+          "question_mark_pct": 100.0,
+          "grammatical_validity_pct": 91.3,
+          "answer_leakage_pct": 4.35,
+          "context_relevance_pct": 100.0,
+          "mean_context_copy_pct": 81.31,
+          "high_context_copy_pct": 39.13,
+          "quizgen_quality_pass_pct": 91.3,
+          "failure_reason_counts": {
+            "answer_leakage": 1,
+            "answer_question_inconsistent": 1,
+            "declarative_statement": 2
+          }
+        },
+        "postprocessing_delta": {
+          "grammatical_validity_pct_gain": 0.0,
+          "question_mark_pct_gain": 0.0,
+          "quizgen_quality_pass_pct_gain": 0.0,
+          "bleu_delta": 0.42
+        },
+        "metrics_file": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\outputs\\model_comparison\\metrics\\t5_small_test_sensitivity_qg_metrics.json"
+      }
+    }
+  },
+  "mcq_evaluation": {
+    "t5_small": {
+      "model_key": "t5_small",
+      "display_name": "T5-small (Baseline)",
+      "evaluated_at_utc": "2026-12-02T06:34:56.005935+00:00",
+      "model_metadata": {
+        "model_key": "t5_small",
+        "display_name": "T5-small (Baseline)",
+        "hf_model_id": "google-t5/t5-small",
+        "family": "t5",
+        "tokenizer_type": "SentencePiece",
+        "architecture": "T5ForConditionalGeneration",
+        "model_type": "t5",
+        "total_params": 60506624,
+        "trainable_params": 0,
+        "vocab_size": 32100,
+        "special_tokens": {
+          "pad_token_id": 0,
+          "eos_token_id": 1,
+          "bos_token_id": null,
+          "decoder_start_token_id": 0
+        },
+        "checkpoint_dir": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\models\\t5_sciq_finetuned\\best_model",
+        "local_files_only": true,
+        "is_baseline_readonly": true,
+        "training_metadata": null,
+        "training_args_summary": {
+          "output_dir": "/kaggle/working/QuizGen-AI/models/t5_sciq_finetuned/checkpoints",
+          "num_train_epochs": 4,
+          "per_device_train_batch_size": 8,
+          "per_device_eval_batch_size": 8,
+          "gradient_accumulation_steps": 2,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.01,
+          "warmup_steps": 0,
+          "fp16": true,
+          "bf16": false,
+          "seed": 42,
+          "eval_strategy": "epoch",
+          "save_strategy": "epoch",
+          "load_best_model_at_end": true,
+          "metric_for_best_model": "eval_loss"
+        },
+        "trainer_state_present": false
+      },
+      "decoding_settings": {
+        "max_input_length": 512,
+        "max_new_tokens": 64,
+        "num_beams": 4,
+        "early_stopping": true,
+        "no_repeat_ngram_size": 2,
+        "length_penalty": 1.0,
+        "do_sample": false
+      },
+      "documents": [
+        {
+          "document_name": "sample_lecture_notes.pdf",
+          "document_path": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\sample_lecture_notes.pdf",
+          "total_sentences": 8,
+          "important_sentences": 5,
+          "generated_questions": 5,
+          "total_mcqs_processed": 5,
+          "accepted_mcqs": 4,
+          "rejected_mcqs": 1,
+          "acceptance_rate_pct": 80.0,
+          "four_unique_options_compliant": 4,
+          "single_correct_answer_compliant": 4,
+          "mean_validation_score": 1.0,
+          "difficulty_distribution": {
+            "Medium": 4
+          },
+          "rejection_reason_counts": {
+            "Only 1 valid distractors met the strict semantic and grounding criteria (3 required). Did not fabricate random options.": 1
+          },
+          "runtime_seconds": 11.5643,
+          "sample_accepted_mcqs": [
+            {
+              "question": "Machine learning is a core subset of what kind of intelligence that empowers computer systems to learn and improve automatically from experience without being explicitly programmed?",
+              "options": [
+                "Human Cognition",
+                "Intelligent Machines",
+                "Computers",
+                "artificial intelligence"
+              ],
+              "correct_answer": "artificial intelligence",
+              "difficulty": "Medium",
+              "validation_score": 1.0
+            },
+            {
+              "question": "What type of networks are specifically engineered for visual imagery analysis and autonomous computer vision systems?",
+              "options": [
+                "Training Datasets",
+                "Multi-Layered Artificial Neural Networks",
+                "Convolutional neural networks",
+                "Intelligent Machines"
+              ],
+              "correct_answer": "Convolutional neural networks",
+              "difficulty": "Medium",
+              "validation_score": 1.0
+            },
+            {
+              "question": "Deep learning, a specialized discipline within what, utilizes multi-layered artificial neural networks inspired by the biological brain?",
+              "options": [
+                "Convolutional Neural Networks",
+                "Intelligent Machines",
+                "Classification",
+                "machine learning"
+              ],
+              "correct_answer": "machine learning",
+              "difficulty": "Medium",
+              "validation_score": 1.0
+            }
+          ],
+          "sample_rejected_mcqs": [
+            {
+              "question": "Who published a seminal paper titled 'Computing machinery and intelligence' at the university of manchester in 1950?",
+              "correct_answer": "Alan Turing",
+              "errors": [
+                "Only 1 valid distractors met the strict semantic and grounding criteria (3 required). Did not fabricate random options."
+              ]
+            }
+          ]
+        },
+        {
+          "document_name": "earth_space_biology_notes.docx",
+          "document_path": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\tests\\fixtures\\earth_space_biology_notes.docx",
+          "total_sentences": 15,
+          "important_sentences": 5,
+          "generated_questions": 5,
+          "total_mcqs_processed": 5,
+          "accepted_mcqs": 5,
+          "rejected_mcqs": 0,
+          "acceptance_rate_pct": 100.0,
+          "four_unique_options_compliant": 5,
+          "single_correct_answer_compliant": 5,
+          "mean_validation_score": 1.0,
+          "difficulty_distribution": {
+            "Easy": 5
+          },
+          "rejection_reason_counts": {},
+          "runtime_seconds": 20.1282,
+          "sample_accepted_mcqs": [
+            {
+              "question": "What average distance does mercury orbit closest to the sun?",
+              "options": [
+                "150 million kilometers",
+                "228 million kilometers",
+                "108 million kilometers",
+                "58 million kilometers"
+              ],
+              "correct_answer": "58 million kilometers",
+              "difficulty": "Easy",
+              "validation_score": 1.0
+            },
+            {
+              "question": "What orbits the sun at 150 million kilometers?",
+              "options": [
+                "Mars",
+                "Radioactive Material",
+                "Diatomite",
+                "Earth"
+              ],
+              "correct_answer": "Earth",
+              "difficulty": "Easy",
+              "validation_score": 1.0
+            },
+            {
+              "question": "Earth's dry atmosphere consists of what type of gas?",
+              "options": [
+                "Photosynthesis",
+                "21 Percent Oxygen Gas",
+                "approximately 78 percent nitrogen gas",
+                "Mars"
+              ],
+              "correct_answer": "approximately 78 percent nitrogen gas",
+              "difficulty": "Easy",
+              "validation_score": 1.0
+            }
+          ],
+          "sample_rejected_mcqs": []
+        }
+      ],
+      "aggregate": {
+        "documents_count": 2,
+        "total_generated_questions": 10,
+        "total_mcqs_processed": 10,
+        "accepted_mcqs": 9,
+        "rejected_mcqs": 1,
+        "acceptance_rate_pct": 90.0,
+        "four_unique_options_compliance_pct": 100.0,
+        "single_correct_answer_compliance_pct": 100.0,
+        "mean_validation_score": 1.0,
+        "difficulty_distribution": {
+          "Easy": 5,
+          "Medium": 4
+        },
+        "rejection_reason_counts": {
+          "Only 1 valid distractors met the strict semantic and grounding criteria (3 required). Did not fabricate random options.": 1
+        },
+        "total_runtime_seconds": 31.6926
+      },
+      "mcq_eval_file": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\outputs\\model_comparison\\mcq_eval\\t5_small_mcq_eval.json"
+    }
+  }
+}

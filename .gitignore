@@ -1,0 +1,71 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+
+# Distribution / packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Project outputs & temporary files
+outputs/extracted_text/*.txt
+!outputs/extracted_text/.gitkeep
+outputs/processed_json/*.json
+!outputs/processed_json/.gitkeep
+# Dataset temp
+dataset/raw/*.json
+dataset/raw/*.csv
+
+# Frontend dependencies & Next.js build outputs
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env.local
+frontend/*.tsbuildinfo
+
+# Backend secrets & temp files
+backend/.env
+
+# Large trained model weights & archives (tracked metadata/configs stay intact;
+# host heavy binaries on Hugging Face Hub / cloud storage for deployment)
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.zip
+models/**/checkpoint-*/
+
+

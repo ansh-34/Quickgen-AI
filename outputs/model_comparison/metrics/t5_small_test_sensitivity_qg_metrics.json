@@ -1,0 +1,117 @@
+{
+  "model_key": "t5_small",
+  "display_name": "T5-small (Baseline)",
+  "subset_name": "test_sensitivity",
+  "total_samples": 23,
+  "evaluated_at_utc": "2026-12-02T06:34:20.951181+00:00",
+  "timing": {
+    "total_inference_seconds": 22.0819,
+    "mean_latency_ms_per_sample": 920.08,
+    "throughput_samples_per_sec": 1.0869
+  },
+  "model_metadata": {
+    "model_key": "t5_small",
+    "display_name": "T5-small (Baseline)",
+    "hf_model_id": "google-t5/t5-small",
+    "family": "t5",
+    "tokenizer_type": "SentencePiece",
+    "architecture": "T5ForConditionalGeneration",
+    "model_type": "t5",
+    "total_params": 60506624,
+    "trainable_params": 0,
+    "vocab_size": 32100,
+    "special_tokens": {
+      "pad_token_id": 0,
+      "eos_token_id": 1,
+      "bos_token_id": null,
+      "decoder_start_token_id": 0
+    },
+    "checkpoint_dir": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\models\\t5_sciq_finetuned\\best_model",
+    "local_files_only": true,
+    "is_baseline_readonly": true,
+    "training_metadata": null,
+    "training_args_summary": {
+      "output_dir": "/kaggle/working/QuizGen-AI/models/t5_sciq_finetuned/checkpoints",
+      "num_train_epochs": 4,
+      "per_device_train_batch_size": 8,
+      "per_device_eval_batch_size": 8,
+      "gradient_accumulation_steps": 2,
+      "learning_rate": 0.0003,
+      "weight_decay": 0.01,
+      "warmup_steps": 0,
+      "fp16": true,
+      "bf16": false,
+      "seed": 42,
+      "eval_strategy": "epoch",
+      "save_strategy": "epoch",
+      "load_best_model_at_end": true,
+      "metric_for_best_model": "eval_loss"
+    },
+    "trainer_state_present": false
+  },
+  "decoding_settings": {
+    "max_input_length": 512,
+    "max_new_tokens": 64,
+    "num_beams": 4,
+    "early_stopping": true,
+    "no_repeat_ngram_size": 2,
+    "length_penalty": 1.0,
+    "do_sample": false
+  },
+  "raw": {
+    "variant": "raw",
+    "total_samples": 23,
+    "bleu_score": 33.96,
+    "rouge_1": 61.36,
+    "rouge_2": 42.96,
+    "rouge_l": 56.75,
+    "exact_match_pct": 4.35,
+    "bert_score_f1": null,
+    "bert_score_available": false,
+    "bert_score_note": "bert_score package is not installed; reported as N/A.",
+    "interrogative_pct": 91.3,
+    "question_mark_pct": 100.0,
+    "grammatical_validity_pct": 91.3,
+    "answer_leakage_pct": 4.35,
+    "context_relevance_pct": 100.0,
+    "mean_context_copy_pct": 81.31,
+    "high_context_copy_pct": 39.13,
+    "quizgen_quality_pass_pct": 91.3,
+    "failure_reason_counts": {
+      "answer_leakage": 1,
+      "answer_question_inconsistent": 1,
+      "declarative_statement": 2
+    }
+  },
+  "processed": {
+    "variant": "processed",
+    "total_samples": 23,
+    "bleu_score": 34.38,
+    "rouge_1": 61.9,
+    "rouge_2": 43.58,
+    "rouge_l": 57.29,
+    "exact_match_pct": 8.7,
+    "bert_score_f1": null,
+    "bert_score_available": false,
+    "bert_score_note": "bert_score package is not installed; reported as N/A.",
+    "interrogative_pct": 91.3,
+    "question_mark_pct": 100.0,
+    "grammatical_validity_pct": 91.3,
+    "answer_leakage_pct": 4.35,
+    "context_relevance_pct": 100.0,
+    "mean_context_copy_pct": 81.31,
+    "high_context_copy_pct": 39.13,
+    "quizgen_quality_pass_pct": 91.3,
+    "failure_reason_counts": {
+      "answer_leakage": 1,
+      "answer_question_inconsistent": 1,
+      "declarative_statement": 2
+    }
+  },
+  "postprocessing_delta": {
+    "grammatical_validity_pct_gain": 0.0,
+    "question_mark_pct_gain": 0.0,
+    "quizgen_quality_pass_pct_gain": 0.0,
+    "bleu_delta": 0.42
+  }
+}

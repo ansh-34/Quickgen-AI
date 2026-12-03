@@ -1,0 +1,378 @@
+{
+  "document_name": "sample_lecture_notes.pdf",
+  "phase1_summary": {
+    "total_sentences": 8,
+    "keywords": [
+      "learning",
+      "intelligence",
+      "computer",
+      "artificial",
+      "networks",
+      "neural",
+      "neural networks",
+      "systems",
+      "human",
+      "machine",
+      "machine learning",
+      "artificial intelligence",
+      "require",
+      "college educational",
+      "lecture notes",
+      "educational lecture",
+      "lecture",
+      "notes",
+      "quizgen",
+      "quizgen ai"
+    ],
+    "noun_chunks": [
+      "QuizGen AI",
+      "College Educational Lecture Notes",
+      "Artificial intelligence",
+      "branch",
+      "computer science",
+      "intelligent machines",
+      "tasks",
+      "human cognition",
+      "Machine learning",
+      "core subset",
+      "computer systems",
+      "experience",
+      "Deep learning",
+      "specialized discipline",
+      "multi-layered artificial neural networks",
+      "biological brain",
+      "Convolutional neural networks",
+      "visual imagery analysis",
+      "autonomous computer vision systems",
+      "Natural language processing",
+      "computers",
+      "manipulate human languages",
+      "Supervised learning algorithms",
+      "training datasets",
+      "mathematical mappings",
+      "input features",
+      "outputs",
+      "Alan Turing",
+      "seminal paper",
+      "Computing Machinery",
+      "Intelligence",
+      "University",
+      "Manchester"
+    ],
+    "entities_count": 7,
+    "important_sentences_count": 8
+  },
+  "phase2_summary": {
+    "total_questions_generated": 8,
+    "model_path": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\models\\t5_sciq_finetuned\\best_model"
+  },
+  "total_mcqs_processed": 8,
+  "total_validated": 7,
+  "total_rejected": 1,
+  "validation_rate_pct": 87.5,
+  "used_document_text": true,
+  "used_phase1_keywords_count": 20,
+  "mcqs": [
+    {
+      "question": "Machine learning is a core subset of what kind of intelligence that empowers computer systems to learn and improve automatically from experience without being explicitly programmed?",
+      "options": [
+        "Computer Science",
+        "Intelligent Machines",
+        "Human Cognition",
+        "artificial intelligence"
+      ],
+      "correct_answer": "artificial intelligence",
+      "difficulty": "Medium",
+      "explanation": "Correct answer is 'artificial intelligence'. As stated in the source text: \"Machine learning is a core subset of artificial intelligence that empowers computer systems to learn and improve automatically from experience without being explicitly programmed.\"",
+      "status": "validated",
+      "source_context": "Machine learning is a core subset of artificial intelligence that empowers computer systems to learn\nand improve automatically from experience without being explicitly programmed.",
+      "validation_score": 1.0,
+      "correct_option_index": 3,
+      "errors": [],
+      "warnings": [],
+      "metadata": {
+        "difficulty_confidence": 0.8,
+        "difficulty_explanation": "Conceptual or functional question requiring standard domain comprehension. (Long multi-clause sentence structure; High direct lexical overlap with context)",
+        "answer_extraction_reason": "Exact word boundary match in context.",
+        "check_breakdown": {
+          "has_valid_question_text": true,
+          "has_four_options": true,
+          "options_are_unique": true,
+          "correct_answer_in_options": true,
+          "has_context": true,
+          "answer_grounded_in_context": true,
+          "answer_not_leaked": true,
+          "has_three_distractors": true,
+          "distractors_non_equivalent": true,
+          "ends_with_question_mark": true,
+          "has_interrogative_intent": true,
+          "question_lexical_grounding": true
+        },
+        "regeneration_attempts": 0,
+        "retry_history": []
+      }
+    },
+    {
+      "question": "What branch of computer science is focused on building intelligent machines capable of performing tasks that typically require human cognition?",
+      "options": [
+        "Computing",
+        "Computer Systems",
+        "Artificial intelligence",
+        "Computers"
+      ],
+      "correct_answer": "Artificial intelligence",
+      "difficulty": "Medium",
+      "explanation": "Correct answer is 'Artificial intelligence'. As stated in the source text: \"Artificial intelligence is a branch of computer science focused on building intelligent machines capable of performing tasks that typically require human cognition.\"",
+      "status": "validated",
+      "source_context": "Artificial intelligence is a branch of computer science focused on building intelligent machines capable\nof performing tasks that typically require human cognition.",
+      "validation_score": 1.0,
+      "correct_option_index": 2,
+      "errors": [],
+      "warnings": [],
+      "metadata": {
+        "difficulty_confidence": 0.8,
+        "difficulty_explanation": "Conceptual or functional question requiring standard domain comprehension. (High direct lexical overlap with context)",
+        "answer_extraction_reason": "Exact word boundary match in context.",
+        "check_breakdown": {
+          "has_valid_question_text": true,
+          "has_four_options": true,
+          "options_are_unique": true,
+          "correct_answer_in_options": true,
+          "has_context": true,
+          "answer_grounded_in_context": true,
+          "answer_not_leaked": true,
+          "has_three_distractors": true,
+          "distractors_non_equivalent": true,
+          "ends_with_question_mark": true,
+          "has_interrogative_intent": true,
+          "question_lexical_grounding": true
+        },
+        "regeneration_attempts": 0,
+        "retry_history": []
+      }
+    },
+    {
+      "question": "Deep learning, a specialized discipline within what, utilizes multi-layered artificial neural networks inspired by the biological brain?",
+      "options": [
+        "Artificial Intelligence",
+        "Intelligent Machines",
+        "Classification",
+        "machine learning"
+      ],
+      "correct_answer": "machine learning",
+      "difficulty": "Medium",
+      "explanation": "Correct answer is 'machine learning'. As stated in the source text: \"Deep learning, a specialized discipline within machine learning, utilizes multi-layered artificial neural networks inspired by the biological brain.\"",
+      "status": "validated",
+      "source_context": "Deep learning, a specialized discipline within machine learning, utilizes multi-layered artificial neural\nnetworks inspired by the biological brain.",
+      "validation_score": 1.0,
+      "correct_option_index": 3,
+      "errors": [],
+      "warnings": [],
+      "metadata": {
+        "difficulty_confidence": 0.8,
+        "difficulty_explanation": "Conceptual or functional question requiring standard domain comprehension. (High direct lexical overlap with context; High technical vocabulary density)",
+        "answer_extraction_reason": "Exact word boundary match in context.",
+        "check_breakdown": {
+          "has_valid_question_text": true,
+          "has_four_options": true,
+          "options_are_unique": true,
+          "correct_answer_in_options": true,
+          "has_context": true,
+          "answer_grounded_in_context": true,
+          "answer_not_leaked": true,
+          "has_three_distractors": true,
+          "distractors_non_equivalent": true,
+          "ends_with_question_mark": true,
+          "has_interrogative_intent": true,
+          "question_lexical_grounding": true
+        },
+        "regeneration_attempts": 0,
+        "retry_history": []
+      }
+    },
+    {
+      "question": "What type of networks are specifically engineered for visual imagery analysis and autonomous computer vision systems?",
+      "options": [
+        "Artificial Intelligence",
+        "Intelligent Machines",
+        "Convolutional neural networks",
+        "Training Datasets"
+      ],
+      "correct_answer": "Convolutional neural networks",
+      "difficulty": "Medium",
+      "explanation": "Correct answer is 'Convolutional neural networks'. As stated in the source text: \"Convolutional neural networks are specifically engineered for visual imagery analysis and autonomous computer vision systems.\"",
+      "status": "validated",
+      "source_context": "Convolutional neural networks are specifically engineered for visual imagery analysis and autonomous\ncomputer vision systems.",
+      "validation_score": 1.0,
+      "correct_option_index": 2,
+      "errors": [],
+      "warnings": [],
+      "metadata": {
+        "difficulty_confidence": 0.8,
+        "difficulty_explanation": "Conceptual or functional question requiring standard domain comprehension. (High direct lexical overlap with context; Direct factual or definitional inquiry)",
+        "answer_extraction_reason": "Exact word boundary match in context.",
+        "check_breakdown": {
+          "has_valid_question_text": true,
+          "has_four_options": true,
+          "options_are_unique": true,
+          "correct_answer_in_options": true,
+          "has_context": true,
+          "answer_grounded_in_context": true,
+          "answer_not_leaked": true,
+          "has_three_distractors": true,
+          "distractors_non_equivalent": true,
+          "ends_with_question_mark": true,
+          "has_interrogative_intent": true,
+          "question_lexical_grounding": true
+        },
+        "regeneration_attempts": 0,
+        "retry_history": []
+      }
+    },
+    {
+      "question": "What require labeled training datasets to discover mathematical mappings between input features and target outputs?",
+      "options": [
+        "Machine Learning",
+        "Neural Networks",
+        "Artificial Intelligence",
+        "Supervised learning algorithms"
+      ],
+      "correct_answer": "Supervised learning algorithms",
+      "difficulty": "Medium",
+      "explanation": "Correct answer is 'Supervised learning algorithms'. As stated in the source text: \"Supervised learning algorithms require labeled training datasets to discover mathematical mappings between input features and target outputs.\"",
+      "status": "validated",
+      "source_context": "Supervised learning algorithms require labeled training datasets to discover mathematical mappings\nbetween input features and target outputs.",
+      "validation_score": 1.0,
+      "correct_option_index": 3,
+      "errors": [],
+      "warnings": [],
+      "metadata": {
+        "difficulty_confidence": 0.8,
+        "difficulty_explanation": "Conceptual or functional question requiring standard domain comprehension. (High direct lexical overlap with context; Multi-word conceptual answer)",
+        "answer_extraction_reason": "Exact word boundary match in context.",
+        "check_breakdown": {
+          "has_valid_question_text": true,
+          "has_four_options": true,
+          "options_are_unique": true,
+          "correct_answer_in_options": true,
+          "has_context": true,
+          "answer_grounded_in_context": true,
+          "answer_not_leaked": true,
+          "has_three_distractors": true,
+          "distractors_non_equivalent": true,
+          "ends_with_question_mark": true,
+          "has_interrogative_intent": true,
+          "question_lexical_grounding": true
+        },
+        "regeneration_attempts": 0,
+        "retry_history": []
+      }
+    },
+    {
+      "question": "Who published a seminal paper titled 'Computing machinery and intelligence' at the university of manchester in 1950?",
+      "options": [
+        "Alan Turing",
+        "Machine Learning"
+      ],
+      "correct_answer": "Alan Turing",
+      "difficulty": "Unknown",
+      "explanation": "Correct answer is 'Alan Turing'. As stated in the source text: \"In 1950, Alan Turing published a seminal paper titled 'Computing Machinery and Intelligence' at the University of Manchester.\"",
+      "status": "rejected",
+      "source_context": "In 1950, Alan Turing published a seminal paper titled 'Computing Machinery and Intelligence' at the\nUniversity of Manchester.",
+      "validation_score": 0.3,
+      "correct_option_index": 0,
+      "errors": [
+        "Only 1 valid distractors met the strict semantic and grounding criteria (3 required). Did not fabricate random options."
+      ],
+      "warnings": [],
+      "metadata": {
+        "regeneration_attempts": 2,
+        "retry_history": [
+          "Attempt 1: Only 0 valid distractors met the strict semantic and grounding criteria (3 required). Did not fabricate random options.",
+          "Attempt 2: Only 1 valid distractors met the strict semantic and grounding criteria (3 required). Did not fabricate random options.",
+          "Attempt 3: Only 1 valid distractors met the strict semantic and grounding criteria (3 required). Did not fabricate random options."
+        ],
+        "answer_extraction_reason": "Exact word boundary match in context.",
+        "check_breakdown": {}
+      }
+    },
+    {
+      "question": "What process allows computers to interpret, understand, and manipulate human languages efficiently?",
+      "options": [
+        "Information Processing",
+        "Computer Systems",
+        "Artificial Intelligence",
+        "Natural language processing"
+      ],
+      "correct_answer": "Natural language processing",
+      "difficulty": "Medium",
+      "explanation": "Correct answer is 'Natural language processing'. As stated in the source text: \"Natural language processing allows computers to interpret, understand, and manipulate human languages efficiently.\"",
+      "status": "validated",
+      "source_context": "Natural language processing allows computers to interpret, understand, and manipulate human\nlanguages efficiently.",
+      "validation_score": 1.0,
+      "correct_option_index": 3,
+      "errors": [],
+      "warnings": [],
+      "metadata": {
+        "difficulty_confidence": 0.8,
+        "difficulty_explanation": "Conceptual or functional question requiring standard domain comprehension. (Concise sentence length; High direct lexical overlap with context)",
+        "answer_extraction_reason": "Exact word boundary match in context.",
+        "check_breakdown": {
+          "has_valid_question_text": true,
+          "has_four_options": true,
+          "options_are_unique": true,
+          "correct_answer_in_options": true,
+          "has_context": true,
+          "answer_grounded_in_context": true,
+          "answer_not_leaked": true,
+          "has_three_distractors": true,
+          "distractors_non_equivalent": true,
+          "ends_with_question_mark": true,
+          "has_interrogative_intent": true,
+          "question_lexical_grounding": true
+        },
+        "regeneration_attempts": 0,
+        "retry_history": []
+      }
+    },
+    {
+      "question": "QuizGen AI: What?",
+      "options": [
+        "Intelligent Machines",
+        "Artificial Intelligence",
+        "College Educational Lecture Notes",
+        "Learning"
+      ],
+      "correct_answer": "College Educational Lecture Notes",
+      "difficulty": "Easy",
+      "explanation": "Correct answer is 'College Educational Lecture Notes'. As stated in the source text: \"QuizGen AI: College Educational Lecture Notes.\"",
+      "status": "validated",
+      "source_context": "QuizGen AI: College Educational Lecture Notes.",
+      "validation_score": 1.0,
+      "correct_option_index": 2,
+      "errors": [],
+      "warnings": [],
+      "metadata": {
+        "difficulty_confidence": 0.75,
+        "difficulty_explanation": "Direct factual or definition-based question with high lexical overlap. (Concise sentence length; High direct lexical overlap with context)",
+        "answer_extraction_reason": "Exact word boundary match in context.",
+        "check_breakdown": {
+          "has_valid_question_text": true,
+          "has_four_options": true,
+          "options_are_unique": true,
+          "correct_answer_in_options": true,
+          "has_context": true,
+          "answer_grounded_in_context": true,
+          "answer_not_leaked": true,
+          "has_three_distractors": true,
+          "distractors_non_equivalent": true,
+          "ends_with_question_mark": true,
+          "has_interrogative_intent": true,
+          "question_lexical_grounding": true
+        },
+        "regeneration_attempts": 0,
+        "retry_history": []
+      }
+    }
+  ]
+}

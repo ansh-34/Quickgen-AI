@@ -1,0 +1,30 @@
+# Core Scientific & Data Processing
+datasets>=2.14.0
+pandas>=1.5.0
+numpy>=1.23.0
+scikit-learn>=1.1.0
+matplotlib>=3.7.0
+
+# Natural Language Processing
+nltk>=3.8.0
+spacy>=3.7.0
+
+# Document Extraction
+PyMuPDF>=1.23.0
+python-docx>=1.1.0
+python-pptx>=1.0.0
+
+# Testing & Quality
+pytest>=7.4.0
+
+# Deep Learning & Transformers (Phase 2 & Phase 3)
+torch>=2.0.0
+transformers>=4.35.0
+sentencepiece>=0.1.99
+accelerate>=0.24.0
+evaluate>=0.4.0
+sacrebleu>=2.3.0
+rouge-score>=0.1.2
+PyYAML>=6.0.0
+sentence-transformers>=2.2.0
+

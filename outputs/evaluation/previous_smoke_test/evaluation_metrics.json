@@ -1,0 +1,19 @@
+{
+  "bleu_score": 19.18,
+  "rouge_1": 35.07,
+  "rouge_2": 23.52,
+  "rouge_l": 32.26,
+  "exact_match": 0.0,
+  "total_samples": 15,
+  "grammatical_validity_pct": 0.0,
+  "context_relevance_pct": 86.67,
+  "metrics_summary": {
+    "bleu": 19.18,
+    "rouge1": 35.07,
+    "rouge2": 23.52,
+    "rougeL": 32.26,
+    "exact_match_pct": 0.0,
+    "grammatical_validity_pct": 0.0,
+    "context_relevance_pct": 86.67
+  }
+}

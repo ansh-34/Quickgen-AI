@@ -1,0 +1,44 @@
+# QuizGen AI - Phase 2: T5 Question Generation Training Configuration
+
+model:
+  model_name_or_path: "google-t5/t5-small"
+  tokenizer_name: "google-t5/t5-small"
+  max_input_length: 512
+  max_target_length: 64
+
+training:
+  train_batch_size: 8
+  eval_batch_size: 8
+  learning_rate: 0.0005
+  num_train_epochs: 3
+  weight_decay: 0.01
+  warmup_ratio: 0.05
+  gradient_accumulation_steps: 2
+  max_grad_norm: 1.0
+  mixed_precision: "auto"    # Auto-detects fp16 on CUDA, disabled on CPU
+  optimizer: "AdamW"
+  lr_scheduler_type: "linear"
+  seed: 42
+  early_stopping_patience: 2
+
+logging:
+  logging_steps: 20
+  eval_steps: 100
+  save_best_model: true
+  metric_for_best_model: "eval_loss"
+  greater_is_better: false
+
+paths:
+  output_dir: "models/question_generation"
+  prepared_data_dir: "dataset/processed/question_generation"
+  history_file: "outputs/training_history.json"
+
+# Quick smoke test settings to verify pipeline without GPU overhead
+smoke_test:
+  enabled: false
+  max_train_samples: 50
+  max_val_samples: 20
+  num_train_epochs: 1
+  train_batch_size: 4
+  eval_batch_size: 4
+

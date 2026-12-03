@@ -1,0 +1,171 @@
+{
+  "dataset_name": "allenai/sciq",
+  "splits": {
+    "train": 10417,
+    "validation": 887,
+    "test": 884
+  },
+  "columns": [
+    "question",
+    "distractor3",
+    "distractor1",
+    "distractor2",
+    "correct_answer",
+    "support"
+  ],
+  "cleaning_report": {
+    "train": {
+      "initial_records": 11679,
+      "removed_missing_or_empty": 1198,
+      "removed_duplicates": 64,
+      "retained_records": 10417
+    },
+    "validation": {
+      "initial_records": 1000,
+      "removed_missing_or_empty": 113,
+      "removed_duplicates": 0,
+      "retained_records": 887
+    },
+    "test": {
+      "initial_records": 1000,
+      "removed_missing_or_empty": 116,
+      "removed_duplicates": 0,
+      "retained_records": 884
+    }
+  },
+  "missing_values": {
+    "train": {
+      "question": 0,
+      "distractor3": 0,
+      "distractor1": 0,
+      "distractor2": 0,
+      "correct_answer": 0,
+      "support": 0
+    },
+    "validation": {
+      "question": 0,
+      "distractor3": 0,
+      "distractor1": 0,
+      "distractor2": 0,
+      "correct_answer": 0,
+      "support": 0
+    },
+    "test": {
+      "question": 0,
+      "distractor3": 0,
+      "distractor1": 0,
+      "distractor2": 0,
+      "correct_answer": 0,
+      "support": 0
+    }
+  },
+  "duplicate_questions": {
+    "train": 0,
+    "validation": 0,
+    "test": 0
+  },
+  "statistics": {
+    "train": {
+      "total_rows": 10417,
+      "question_length_words": {
+        "mean": 13.02,
+        "std": 5.34,
+        "min": 2,
+        "max": 68,
+        "median": 12.0
+      },
+      "question_length_chars": {
+        "mean": 76.58,
+        "median": 70.0
+      },
+      "correct_answer_words": {
+        "mean": 1.52,
+        "std": 0.79,
+        "min": 1,
+        "max": 12,
+        "median": 1.0
+      },
+      "distractor_words": {
+        "mean": 1.47,
+        "std": 0.75,
+        "min": 1,
+        "max": 11,
+        "median": 1.0
+      },
+      "support_words": {
+        "mean": 76.02,
+        "min": 3,
+        "max": 560,
+        "median": 55.0
+      }
+    },
+    "validation": {
+      "total_rows": 887,
+      "question_length_words": {
+        "mean": 13.4,
+        "std": 5.59,
+        "min": 4,
+        "max": 47,
+        "median": 12.0
+      },
+      "question_length_chars": {
+        "mean": 78.69,
+        "median": 72.0
+      },
+      "correct_answer_words": {
+        "mean": 1.52,
+        "std": 0.75,
+        "min": 1,
+        "max": 7,
+        "median": 1.0
+      },
+      "distractor_words": {
+        "mean": 1.48,
+        "std": 0.71,
+        "min": 1,
+        "max": 6,
+        "median": 1.0
+      },
+      "support_words": {
+        "mean": 75.41,
+        "min": 6,
+        "max": 449,
+        "median": 57.0
+      }
+    },
+    "test": {
+      "total_rows": 884,
+      "question_length_words": {
+        "mean": 13.13,
+        "std": 5.35,
+        "min": 3,
+        "max": 44,
+        "median": 12.0
+      },
+      "question_length_chars": {
+        "mean": 76.86,
+        "median": 70.0
+      },
+      "correct_answer_words": {
+        "mean": 1.48,
+        "std": 0.73,
+        "min": 1,
+        "max": 6,
+        "median": 1.0
+      },
+      "distractor_words": {
+        "mean": 1.43,
+        "std": 0.67,
+        "min": 1,
+        "max": 6,
+        "median": 1.0
+      },
+      "support_words": {
+        "mean": 77.91,
+        "min": 7,
+        "max": 463,
+        "median": 58.0
+      }
+    }
+  }
+}

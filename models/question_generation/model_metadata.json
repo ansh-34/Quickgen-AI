@@ -1,0 +1,30 @@
+{
+  "model_architecture": "T5ForConditionalGeneration",
+  "base_model": "google-t5/t5-small",
+  "vocab_size": 32128,
+  "metrics": {
+    "best_val_loss": 1.9333380063374836,
+    "best_epoch": 1
+  },
+  "extra_config": {
+    "model_name_or_path": "google-t5/t5-small",
+    "max_input_length": 512,
+    "max_target_length": 64,
+    "train_batch_size": 8,
+    "eval_batch_size": 8,
+    "learning_rate": 0.0005,
+    "num_train_epochs": 1,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.05,
+    "gradient_accumulation_steps": 2,
+    "max_grad_norm": 1.0,
+    "mixed_precision": "auto",
+    "seed": 42,
+    "logging_steps": 20,
+    "output_dir": "models/question_generation",
+    "history_file": "outputs/training_history.json",
+    "is_smoke_test": true,
+    "smoke_train_samples": 50,
+    "smoke_val_samples": 20
+  }
+}
