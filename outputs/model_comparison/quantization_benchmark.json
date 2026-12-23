@@ -1,0 +1,19 @@
+{
+  "model_key": "flan_t5_base",
+  "samples": 8,
+  "fp32": {
+    "state_dict_size_mb": 944.55,
+    "inference_seconds": 29.187,
+    "ms_per_sample": 3648.38,
+    "rouge_l": 74.19
+  },
+  "int8_dynamic": {
+    "state_dict_size_mb": 307.13,
+    "inference_seconds": 29.774,
+    "ms_per_sample": 3721.75,
+    "rouge_l": 72.84
+  },
+  "size_reduction_pct": 67.48,
+  "speedup_factor": 0.98,
+  "rouge_l_delta": -1.35
+}

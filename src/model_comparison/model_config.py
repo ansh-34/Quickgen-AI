@@ -120,6 +120,16 @@ class ModelSpec:
         }
 
 
+def _resolve_bart_output_root() -> Path:
+    rerun_dir = MODELS_DIR / "bart_base_sciq_rerun"
+    if (rerun_dir / "best_model").is_dir():
+        return rerun_dir
+    return MODELS_DIR / "bart_base_sciq"
+
+
+_BART_OUTPUT_ROOT = _resolve_bart_output_root()
+
+
 MODEL_REGISTRY: Dict[str, ModelSpec] = {
     "t5_small": ModelSpec(
         key="t5_small",
@@ -207,8 +217,8 @@ MODEL_REGISTRY: Dict[str, ModelSpec] = {
         hf_model_id="facebook/bart-base",
         family="bart",
         tokenizer_type="Byte-Level BPE",
-        output_root=MODELS_DIR / "bart_base_sciq",
-        checkpoint_dir=MODELS_DIR / "bart_base_sciq" / "best_model",
+        output_root=_BART_OUTPUT_ROOT,
+        checkpoint_dir=_BART_OUTPUT_ROOT / "best_model",
         is_baseline_readonly=False,
         expected_architectures=("BartForConditionalGeneration",),
         training_config=TrainingHyperparameters(

@@ -1,0 +1,293 @@
+{
+  "model_key": "bart_base",
+  "display_name": "BART-base",
+  "evaluated_at_utc": "2026-12-23T10:08:12.918523+00:00",
+  "model_metadata": {
+    "model_key": "bart_base",
+    "display_name": "BART-base",
+    "hf_model_id": "facebook/bart-base",
+    "family": "bart",
+    "tokenizer_type": "Byte-Level BPE",
+    "architecture": "BartForConditionalGeneration",
+    "model_type": "bart",
+    "total_params": 139420416,
+    "trainable_params": 0,
+    "vocab_size": 50265,
+    "special_tokens": {
+      "pad_token_id": 1,
+      "eos_token_id": 2,
+      "bos_token_id": 0,
+      "decoder_start_token_id": 2
+    },
+    "checkpoint_dir": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\models\\bart_base_sciq_rerun\\best_model",
+    "local_files_only": true,
+    "is_baseline_readonly": false,
+    "training_metadata": {
+      "model_key": "bart_base",
+      "display_name": "BART-base",
+      "hf_model_id": "facebook/bart-base",
+      "model_source_loaded": "facebook/bart-base",
+      "architecture": "BartForConditionalGeneration",
+      "total_params": 139420416,
+      "git_commit": null,
+      "started_at_utc": "2026-12-02T21:44:02.224063+00:00",
+      "finished_at_utc": "2026-12-02T22:06:44.172192+00:00",
+      "training_duration_seconds": 1361.95,
+      "dataset": {
+        "prepared_dir": "/kaggle/working/QuizGen-AI/QuizGen-AI/dataset/processed/question_generation",
+        "train_rows": 10480,
+        "validation_rows": 887,
+        "test_split_used": false
+      },
+      "requested_hyperparameters": {
+        "learning_rate": 3e-05,
+        "num_train_epochs": 4,
+        "per_device_train_batch_size": 8,
+        "per_device_eval_batch_size": 8,
+        "gradient_accumulation_steps": 2,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.05,
+        "max_input_length": 512,
+        "max_target_length": 64,
+        "precision": "fp16",
+        "seed": 42,
+        "early_stopping_patience": 2,
+        "early_stopping_threshold": 0.0,
+        "eval_strategy": "epoch",
+        "save_strategy": "epoch",
+        "save_total_limit": 2,
+        "logging_steps": 50,
+        "metric_for_best_model": "eval_loss",
+        "greater_is_better": false,
+        "load_best_model_at_end": true,
+        "predict_with_generate": false,
+        "generation_num_beams": 4
+      },
+      "actual_hyperparameters": {
+        "learning_rate": 3e-05,
+        "num_train_epochs": 4,
+        "per_device_train_batch_size": 8,
+        "per_device_eval_batch_size": 8,
+        "gradient_accumulation_steps": 2,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.05,
+        "max_input_length": 512,
+        "max_target_length": 64,
+        "precision": "fp16",
+        "seed": 42,
+        "early_stopping_patience": 2,
+        "early_stopping_threshold": 0.0,
+        "eval_strategy": "epoch",
+        "save_strategy": "epoch",
+        "save_total_limit": 2,
+        "logging_steps": 50,
+        "metric_for_best_model": "eval_loss",
+        "greater_is_better": false,
+        "load_best_model_at_end": true,
+        "predict_with_generate": false,
+        "generation_num_beams": 4,
+        "fp16": true,
+        "bf16": false
+      },
+      "hyperparameter_adjustments": [],
+      "results": {
+        "train_loss": 3.974595950870979,
+        "best_val_loss": 1.767029881477356,
+        "final_eval_loss": 1.767029881477356,
+        "epochs_completed": 4.0,
+        "global_step": 1312,
+        "best_model_checkpoint": "/kaggle/working/QuizGen-AI/QuizGen-AI/models/bart_base_sciq_rerun/checkpoints/checkpoint-1312"
+      },
+      "hardware": {
+        "os": "Linux-6.18.55+-x86_64-with-glibc2.39",
+        "python_version": "3.13.16",
+        "torch_version": "2.11.0+cu130",
+        "cuda_available": true,
+        "cuda_version": "13.0",
+        "cpu_count": 4,
+        "gpu_count": 2,
+        "gpu_name": "Tesla T4",
+        "total_vram_gb": 14.56,
+        "peak_gpu_memory_allocated_mb": 4852.4,
+        "peak_gpu_memory_reserved_mb": 5712.0
+      },
+      "final_checkpoint_path": "/kaggle/working/QuizGen-AI/QuizGen-AI/models/bart_base_sciq_rerun/best_model",
+      "training_history_file": "/kaggle/working/QuizGen-AI/QuizGen-AI/models/bart_base_sciq_rerun/training_history.json"
+    },
+    "training_args_summary": {
+      "output_dir": "/kaggle/working/QuizGen-AI/QuizGen-AI/models/bart_base_sciq_rerun/checkpoints",
+      "num_train_epochs": 4,
+      "per_device_train_batch_size": 8,
+      "per_device_eval_batch_size": 8,
+      "gradient_accumulation_steps": 2,
+      "learning_rate": 3e-05,
+      "weight_decay": 0.01,
+      "warmup_steps": 131,
+      "fp16": true,
+      "bf16": false,
+      "seed": 42,
+      "eval_strategy": "epoch",
+      "save_strategy": "epoch",
+      "load_best_model_at_end": true,
+      "metric_for_best_model": "eval_loss"
+    },
+    "trainer_state_present": true
+  },
+  "decoding_settings": {
+    "max_input_length": 512,
+    "max_new_tokens": 64,
+    "num_beams": 4,
+    "early_stopping": true,
+    "no_repeat_ngram_size": 2,
+    "length_penalty": 1.0,
+    "do_sample": false
+  },
+  "documents": [
+    {
+      "document_name": "sample_lecture_notes.pdf",
+      "document_path": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\sample_lecture_notes.pdf",
+      "total_sentences": 8,
+      "important_sentences": 5,
+      "generated_questions": 5,
+      "total_mcqs_processed": 5,
+      "accepted_mcqs": 4,
+      "rejected_mcqs": 1,
+      "acceptance_rate_pct": 80.0,
+      "four_unique_options_compliant": 4,
+      "single_correct_answer_compliant": 4,
+      "mean_validation_score": 1.0,
+      "difficulty_distribution": {
+        "Medium": 4
+      },
+      "rejection_reason_counts": {
+        "Only 1 valid distractors met the strict semantic and grounding criteria (3 required). Did not fabricate random options.": 1
+      },
+      "runtime_seconds": 36.7117,
+      "sample_accepted_mcqs": [
+        {
+          "question": "Machine learning is a core subset of what that empowers computer systems to learn and improve automatically from experience without being explicitly programmed?",
+          "options": [
+            "Computers",
+            "Intelligent Machines",
+            "Multi-Layered Artificial Neural Networks",
+            "artificial intelligence"
+          ],
+          "correct_answer": "artificial intelligence",
+          "difficulty": "Medium",
+          "validation_score": 1.0
+        },
+        {
+          "question": "What type of neural networks are specifically engineered for visual imagery analysis and autonomous computer vision systems?",
+          "options": [
+            "Training Datasets",
+            "Multi-Layered Artificial Neural Networks",
+            "Convolutional neural networks",
+            "Intelligent Machines"
+          ],
+          "correct_answer": "Convolutional neural networks",
+          "difficulty": "Medium",
+          "validation_score": 1.0
+        },
+        {
+          "question": "Deep learning, a specialized discipline within what, utilizes multi-layered artificial neural networks inspired by the biological brain?",
+          "options": [
+            "Convolutional Neural Networks",
+            "Intelligent Machines",
+            "Classification",
+            "machine learning"
+          ],
+          "correct_answer": "machine learning",
+          "difficulty": "Medium",
+          "validation_score": 1.0
+        }
+      ],
+      "sample_rejected_mcqs": [
+        {
+          "question": "Who published a seminal paper titled 'Computing Machinery and Intelligence' at the University of Manchester in 1950?",
+          "correct_answer": "Alan Turing",
+          "errors": [
+            "Only 1 valid distractors met the strict semantic and grounding criteria (3 required). Did not fabricate random options."
+          ]
+        }
+      ]
+    },
+    {
+      "document_name": "earth_space_biology_notes.docx",
+      "document_path": "C:\\Users\\anshg\\.gemini\\antigravity\\scratch\\QuizGen-AI\\tests\\fixtures\\earth_space_biology_notes.docx",
+      "total_sentences": 15,
+      "important_sentences": 5,
+      "generated_questions": 5,
+      "total_mcqs_processed": 5,
+      "accepted_mcqs": 5,
+      "rejected_mcqs": 0,
+      "acceptance_rate_pct": 100.0,
+      "four_unique_options_compliant": 5,
+      "single_correct_answer_compliant": 5,
+      "mean_validation_score": 1.0,
+      "difficulty_distribution": {
+        "Easy": 2,
+        "Medium": 3
+      },
+      "rejection_reason_counts": {},
+      "runtime_seconds": 32.4904,
+      "sample_accepted_mcqs": [
+        {
+          "question": "Mercury orbits closest to the sun at an average distance of what?",
+          "options": [
+            "150 million kilometers",
+            "228 million kilometers",
+            "108 million kilometers",
+            "58 million kilometers"
+          ],
+          "correct_answer": "58 million kilometers",
+          "difficulty": "Easy",
+          "validation_score": 1.0
+        },
+        {
+          "question": "Venus orbits the sun at 108 million kilometers, while what other celestial body orbits at 150 million km?",
+          "options": [
+            "Mars",
+            "Diatomite",
+            "Plant Material",
+            "Earth"
+          ],
+          "correct_answer": "Earth",
+          "difficulty": "Medium",
+          "validation_score": 1.0
+        },
+        {
+          "question": "Earth's dry atmosphere consists of what type of gas?",
+          "options": [
+            "Aerobic Respiration",
+            "21 Percent Oxygen Gas",
+            "approximately 78 percent nitrogen gas",
+            "Photosynthesis"
+          ],
+          "correct_answer": "approximately 78 percent nitrogen gas",
+          "difficulty": "Easy",
+          "validation_score": 1.0
+        }
+      ],
+      "sample_rejected_mcqs": []
+    }
+  ],
+  "aggregate": {
+    "documents_count": 2,
+    "total_generated_questions": 10,
+    "total_mcqs_processed": 10,
+    "accepted_mcqs": 9,
+    "rejected_mcqs": 1,
+    "acceptance_rate_pct": 90.0,
+    "four_unique_options_compliance_pct": 100.0,
+    "single_correct_answer_compliance_pct": 100.0,
+    "mean_validation_score": 1.0,
+    "difficulty_distribution": {
+      "Easy": 2,
+      "Medium": 7
+    },
+    "rejection_reason_counts": {
+      "Only 1 valid distractors met the strict semantic and grounding criteria (3 required). Did not fabricate random options.": 1
+    },
+    "total_runtime_seconds": 69.2022
+  }
+}
