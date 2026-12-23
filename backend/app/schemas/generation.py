@@ -57,6 +57,10 @@ class GenerationRequest(BaseModel):
         default=None,
         description="Identifier returned by POST /api/v1/documents/upload.",
     )
+    document_ids: Optional[List[str]] = Field(
+        default=None,
+        description="Optional list of uploaded document IDs for multi-document RAG quiz generation.",
+    )
     raw_text: Optional[str] = Field(
         default=None,
         min_length=40,
@@ -97,11 +101,27 @@ class GenerationRequest(BaseModel):
         le=3,
         description="Optional override for distractor retry attempts.",
     )
+    topic_query: Optional[str] = Field(
+        default=None,
+        max_length=200,
+        description="Optional focus topic triggering Hybrid RAG retrieval (BM25 + dense MiniLM + RRF).",
+    )
+    retrieval_mode: Literal["hybrid", "dense", "bm25"] = Field(
+        default="hybrid",
+        description="Retrieval strategy used when topic_query is supplied.",
+    )
+    retrieval_top_k: int = Field(
+        default=5,
+        ge=1,
+        le=15,
+        description="Maximum chunks retrieved for topic-targeted RAG generation.",
+    )
 
     @model_validator(mode="after")
     def _ensure_source_present(self) -> "GenerationRequest":
-        if not self.document_id and not (self.raw_text and self.raw_text.strip()):
-            raise ValueError("Either 'document_id' or non-empty 'raw_text' must be provided.")
+        has_docs = bool(self.document_ids)
+        if not self.document_id and not has_docs and not (self.raw_text and self.raw_text.strip()):
+            raise ValueError("Either 'document_id', 'document_ids', or non-empty 'raw_text' must be provided.")
         return self
 
 
@@ -119,6 +139,11 @@ class GenerationStats(BaseModel):
     rejection_reasons_summary: Dict[str, int] = Field(default_factory=dict)
     difficulty_filter_applied: str
     generation_time_seconds: float
+    rag_enabled: bool = False
+    topic_query: Optional[str] = None
+    retrieval_mode: Optional[str] = None
+    retrieved_chunks_count: int = 0
+    total_indexed_chunks: int = 0
 
 
 class GenerationResponse(BaseModel):

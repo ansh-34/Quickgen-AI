@@ -41,6 +41,7 @@ jobs:
             tests/test_mcq_validator.py \
             tests/test_pipeline.py \
             tests/test_preprocessing.py \
+            tests/test_rag_retriever.py \
             tests/test_tokenizer.py
 
   frontend-checks:

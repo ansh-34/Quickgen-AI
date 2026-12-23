@@ -80,3 +80,49 @@ def test_generation_error_states(client: TestClient):
 
     missing_quiz = client.get("/api/v1/quizzes/does_not_exist")
     assert missing_quiz.status_code == 404
+
+
+def test_topic_targeted_rag_generation_and_citations(client: TestClient):
+    """Verifies Hybrid RAG retrieves topic-specific chunks and exposes citations post-submit."""
+    multi_topic_text = (
+        "Third normal form eliminates transitive functional dependencies in relational schemas. "
+        "ACID database transactions ensure atomicity, consistency, isolation, and durability. "
+        "B-tree indexes speed up range queries in PostgreSQL tables. "
+        "\n\n"
+        "Photosynthesis occurs inside plant chloroplasts using chlorophyll pigments to absorb sunlight. "
+        "The Calvin cycle converts carbon dioxide into glucose molecules in green leaves. "
+        "Stomata regulate gas exchange across plant leaf surfaces."
+    )
+    gen_resp = client.post(
+        "/api/v1/generate",
+        json={
+            "raw_text": multi_topic_text,
+            "document_name": "cs_and_bio_notes.txt",
+            "model_id": "t5-small",
+            "num_questions": 1,
+            "topic_query": "ACID database transactions and normal form",
+            "retrieval_mode": "hybrid",
+            "retrieval_top_k": 2,
+        },
+    )
+    assert gen_resp.status_code == 200
+    payload = gen_resp.json()
+    assert payload["stats"]["rag_enabled"] is True
+    assert payload["stats"]["topic_query"] == "ACID database transactions and normal form"
+    assert payload["stats"]["retrieval_mode"] == "hybrid"
+    assert payload["stats"]["retrieved_chunks_count"] >= 1
+    assert payload["stats"]["total_indexed_chunks"] >= 1
+
+    quiz_resp = client.get(f"/api/v1/quizzes/{payload['quiz_id']}")
+    assert quiz_resp.status_code == 200
+    q_id = quiz_resp.json()["questions"][0]["question_id"]
+
+    submit_resp = client.post(
+        f"/api/v1/quizzes/{payload['quiz_id']}/submit",
+        json={"answers": {q_id: quiz_resp.json()["questions"][0]["options"][0]}},
+    )
+    assert submit_resp.status_code == 200
+    first_result = submit_resp.json()["results"][0]
+    assert first_result["source_document"] == "cs_and_bio_notes.txt"
+    assert first_result["source_chunk_id"] is not None
+    assert isinstance(first_result["retrieval_score"], float)

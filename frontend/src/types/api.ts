@@ -1,5 +1,6 @@
 export type DifficultyOption = "Any" | "Easy" | "Medium" | "Hard";
 export type SpeedModeOption = "fast" | "balanced" | "quality";
+export type RetrievalModeOption = "hybrid" | "dense" | "bm25";
 
 export interface HealthResponse {
   status: string;
@@ -56,6 +57,7 @@ export interface DocumentUploadResponse {
 
 export interface GenerationRequest {
   document_id?: string | null;
+  document_ids?: string[] | null;
   raw_text?: string | null;
   document_name?: string | null;
   model_id: string;
@@ -64,6 +66,9 @@ export interface GenerationRequest {
   speed_mode?: SpeedModeOption;
   num_beams?: number;
   max_distractor_retries?: number;
+  topic_query?: string | null;
+  retrieval_mode?: RetrievalModeOption;
+  retrieval_top_k?: number;
 }
 
 export interface GenerationStats {
@@ -78,6 +83,11 @@ export interface GenerationStats {
   rejection_reasons_summary: Record<string, number>;
   difficulty_filter_applied: string;
   generation_time_seconds: number;
+  rag_enabled?: boolean;
+  topic_query?: string | null;
+  retrieval_mode?: string | null;
+  retrieved_chunks_count?: number;
+  total_indexed_chunks?: number;
 }
 
 export interface GenerationResponse {
@@ -128,6 +138,9 @@ export interface QuestionResultDetail {
   difficulty: string;
   explanation: string;
   source_context: string;
+  source_document?: string | null;
+  source_chunk_id?: string | null;
+  retrieval_score?: number | null;
 }
 
 export interface QuizSubmissionResponse {

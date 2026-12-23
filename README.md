@@ -8,22 +8,23 @@
 [![Next.js 15](https://img.shields.io/badge/Frontend-Next.js%2015-000000.svg)](https://nextjs.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-**QuizGen AI** is an end-to-end automated Multiple-Choice Question (MCQ) generation system that converts `.pdf`, `.docx`, `.pptx`, `.txt`, and raw text into grounded, validated 4-option quizzes using a **Hybrid NLP + Fine-Tuned Seq2Seq Transformer** pipeline, served via **FastAPI** and **Next.js**.
+**QuizGen AI** is an end-to-end automated Multiple-Choice Question (MCQ) generation system that converts `.pdf`, `.docx`, `.pptx`, `.txt`, and raw text into grounded, validated 4-option quizzes using a **Hybrid RAG + NLP + Fine-Tuned Seq2Seq Transformer** pipeline, served via **FastAPI** and **Next.js**.
 
 ---
 
 ## Architecture Overview
 
-Rather than relying on closed LLM APIs that can hallucinate answers outside source material, QuizGen AI decouples **extractive answer grounding**, **neural question generation**, **semantic distractor ranking**, and **deterministic validation**:
+Rather than relying on closed LLM APIs that can hallucinate answers outside source material, QuizGen AI decouples **topic-targeted Hybrid RAG retrieval**, **extractive answer grounding**, **neural question generation**, **semantic distractor ranking**, and **deterministic validation**:
 
 ```mermaid
 flowchart LR
     A["PDF / DOCX / PPTX / TXT"] --> B["Document Extractor<br/>(PyMuPDF, python-docx, python-pptx)"]
-    B --> C["Extractive NLP<br/>(spaCy, TF-IDF, Noun Phrases & NER)"]
+    B --> R["Hybrid RAG Retriever (Optional Topic)<br/>(Sliding Chunks + BM25 + MiniLM Dense + RRF)"]
+    R --> C["Extractive NLP<br/>(spaCy, TF-IDF, Noun Phrases & NER)"]
     C --> D["(Context, Grounded Answer)"]
     D --> E["Fine-Tuned Seq2Seq QG<br/>(FLAN-T5-base / T5-base / BART-base / T5-small)"]
     E --> F["Distractor Engine<br/>(all-MiniLM-L6-v2 + WordNet + Rules)"]
-    F --> G["Quality & Leakage Validator<br/>(4 Unique Options, No Answer Leak)"]
+    F --> G["Quality & Leakage Validator<br/>(4 Unique Options + Chunk Citations)"]
     G --> H["FastAPI REST API & Next.js Quiz App"]
 ```
 
@@ -68,7 +69,21 @@ Evaluated under an identical prompt (`generate question: context: {context} answ
 - **Baseline Full-Test Reference (`T5-small`, `n=884` SciQ test rows):** `BLEU 43.33`, `ROUGE-1 67.81`, `ROUGE-2 50.66`, `ROUGE-L 61.82`, `Exact Match 13.12%`, `Grammatical Validity 96.04%`, `Context Relevance 99.89%`, `Answer Leakage 2.49%` ([`outputs/evaluation/evaluation_metrics.json`](outputs/evaluation/evaluation_metrics.json)).
 - **Post-Processing Impact:** On `T5-small`, rule-based WH-normalization and cleanup improved raw-to-processed BLEU (`35.62 → 36.02`), ROUGE-L (`58.55 → 59.07`), and Exact Match (`8.33% → 12.50%`). Full per-model tables are in [`outputs/model_comparison/comparison_report.md`](outputs/model_comparison/comparison_report.md).
 
-### 3. CPU Dynamic INT8 Quantization Tradeoff (`FLAN-T5-base`, `n=8`)
+### 3. Hybrid RAG Retrieval Evaluation (`outputs/rag_evaluation/rag_benchmark.json`)
+
+When a user supplies a `topic_query` (and optional `document_ids` across multiple files), [`HybridRetriever`](src/rag/retriever.py) chunks text via sentence-aware sliding windows (`160` words, `40`-word overlap) and ranks passages via **Okapi BM25**, **L2-normalized `all-MiniLM-L6-v2` Dense Vectors**, or **Reciprocal Rank Fusion (`k=60`)**, attaching chunk provenance (`source_document`, `source_chunk_id`, `retrieval_score`) to each graded MCQ.
+
+Benchmarked over `18` multi-domain study chunks and `20` topic, acronym, and zero-overlap paraphrase queries:
+
+| Retrieval Mode | Recall@1 | Recall@3 | MRR@5 | Mean Query Latency |
+|---|---:|---:|---:|---:|
+| **BM25 (Sparse Lexical)** | `85.0%` | `90.0%` | `0.8767` | **`0.07 ms`** |
+| **MiniLM (Dense Semantic)** | **`90.0%`** | **`100.0%`** | **`0.9417`** | `13.76 ms` |
+| **Hybrid (BM25 + Dense RRF)** | **`90.0%`** | `95.0%` | `0.9375` | `13.14 ms` |
+
+![Hybrid RAG Retrieval Benchmark](docs/images/rag_retrieval_benchmark.png)
+
+### 4. CPU Dynamic INT8 Quantization Tradeoff (`FLAN-T5-base`, `n=8`)
 
 Evaluated `torch.ao.quantization.quantize_dynamic` (`torch.nn.Linear` → `qint8`) via `QUIZGEN_CPU_INT8_QUANTIZATION`:
 
@@ -94,6 +109,7 @@ QuizGen-AI/
 ├── src/
 │   ├── document_processing/   # Multi-format PDF/DOCX/PPTX/TXT extractors
 │   ├── nlp/                   # Cleaning, POS, NER, TF-IDF, sentence & question quality rules
+│   ├── rag/                   # Sliding-window chunker, Okapi BM25 + MiniLM dense + RRF retriever
 │   ├── question_generation/   # Prompting, batched decoding, WH-normalization, regeneration
 │   ├── mcq_generation/        # Answer extractor, MiniLM/WordNet distractors, difficulty, validator
 │   └── model_comparison/      # Leakage auditor, 4-model inference, QG/MCQ eval, reporting
@@ -156,9 +172,9 @@ docker compose up --build
 | `GET /api/v1/health` | Service status, active compute device (`cpu`/`cuda`), available & loaded model state |
 | `GET /api/v1/models` | List registered Seq2Seq checkpoints (`flan-t5-base`, `t5-base`, `t5-small`, `bart-base`) |
 | `POST /api/v1/documents/upload` | Validate & extract `.pdf`, `.docx`, `.pptx`, or `.txt` files |
-| `POST /api/v1/generate` | Generate validated 4-option MCQs from `document_id` or `raw_text` |
+| `POST /api/v1/generate` | Generate validated 4-option MCQs from `document_id`/`document_ids` or `raw_text`, with optional `topic_query` + `retrieval_mode` (`hybrid`/`dense`/`bm25`) |
 | `GET /api/v1/quizzes/{quiz_id}` | Fetch active quiz questions without revealing answers |
-| `POST /api/v1/quizzes/{quiz_id}/submit` | Grade submitted responses and reveal answers + explanations |
+| `POST /api/v1/quizzes/{quiz_id}/submit` | Grade submitted responses and reveal answers, explanations, and RAG chunk citations |
 
 ---
 

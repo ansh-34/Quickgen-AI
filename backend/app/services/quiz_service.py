@@ -29,6 +29,9 @@ class StoredQuizQuestion:
     difficulty: str
     explanation: str
     source_context: str
+    source_document: Optional[str] = None
+    source_chunk_id: Optional[str] = None
+    retrieval_score: Optional[float] = None
 
 
 @dataclass
@@ -89,6 +92,9 @@ class QuizService:
                     difficulty=str(mcq.get("difficulty", "Medium")),
                     explanation=str(mcq.get("explanation", "")).strip(),
                     source_context=str(mcq.get("source_context", "")).strip(),
+                    source_document=mcq.get("source_document"),
+                    source_chunk_id=mcq.get("source_chunk_id"),
+                    retrieval_score=mcq.get("retrieval_score"),
                 )
             )
 
@@ -184,6 +190,9 @@ class QuizService:
                         difficulty=q.difficulty,
                         explanation=q.explanation,
                         source_context=q.source_context,
+                        source_document=q.source_document,
+                        source_chunk_id=q.source_chunk_id,
+                        retrieval_score=q.retrieval_score,
                     )
                 )
 

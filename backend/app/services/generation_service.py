@@ -20,6 +20,8 @@ from src.mcq_generation.mcq_builder import MCQBuilder
 from src.nlp.sentence_extractor import SentenceExtractor
 from src.question_generation.inference import GenerationResult, QuestionGenerator
 from src.question_generation.integration import Phase1Phase2Integrator, QuestionContextPair
+from src.rag.chunker import SlidingWindowChunker, TextChunk
+from src.rag.retriever import HybridRetriever, RetrievedChunk
 
 logger = get_backend_logger("quizgen.backend.generation_service")
 
@@ -128,6 +130,133 @@ class GenerationService:
             "important_sentences": merged_sentences,
         }
 
+    def _get_shared_embedding_model(self) -> Optional[Any]:
+        dist_gen = getattr(self.mcq_builder, "distractor_generator", None)
+        return getattr(dist_gen, "embedding_model", None)
+
+    def _extract_rag_phase1_bundle(
+        self,
+        source_entries: Sequence[Tuple[str, str, str, Optional[Any]]],
+        topic_query: str,
+        retrieval_mode: str,
+        retrieval_top_k: int,
+        requested_questions: int,
+    ) -> Dict[str, Any]:
+        """Chunks source documents, retrieves topic-relevant passages, and extracts grounded sentences."""
+        chunker = SlidingWindowChunker(target_words=160, overlap_words=40)
+        single_doc_record = (
+            source_entries[0][3] if len(source_entries) == 1 and source_entries[0][3] is not None else None
+        )
+
+        retriever: Optional[HybridRetriever] = (
+            single_doc_record.cached_rag_retriever if single_doc_record is not None else None
+        )
+        all_chunks: List[TextChunk] = []
+
+        if retriever is None:
+            for doc_id, doc_name, doc_text, _ in source_entries:
+                prep_doc = self.document_service.fast_preprocessor.process_text(doc_text)
+                sents = [s.original for s in prep_doc.sentences if s.original.strip()]
+                all_chunks.extend(
+                    chunker.chunk_document(
+                        text=doc_text,
+                        document_id=doc_id,
+                        document_name=doc_name,
+                        sentences=sents,
+                    )
+                )
+            retriever = HybridRetriever(embedding_model=self._get_shared_embedding_model())
+            retriever.index_chunks(all_chunks)
+            if single_doc_record is not None:
+                single_doc_record.cached_rag_retriever = retriever
+        else:
+            all_chunks = list(retriever._chunks)
+
+        retrieved_hits: List[RetrievedChunk] = retriever.retrieve(
+            query=topic_query,
+            top_k=retrieval_top_k,
+            mode=retrieval_mode,  # type: ignore[arg-type]
+        )
+
+        if not retrieved_hits:
+            raise GenerationFailedError(
+                f"No relevant passages were retrieved for topic '{topic_query}'."
+            )
+
+        # Preserve sentence -> best retrieved chunk provenance while avoiding duplicates across overlaps
+        sentence_provenance: Dict[str, Dict[str, Any]] = {}
+        unique_chunk_texts: List[str] = []
+        for hit in retrieved_hits:
+            unique_chunk_texts.append(hit.chunk.text)
+            for raw_sent in hit.chunk.sentences:
+                norm_s = " ".join(raw_sent.lower().split())
+                if norm_s and norm_s not in sentence_provenance:
+                    sentence_provenance[norm_s] = {
+                        "source_document": hit.chunk.document_name,
+                        "source_chunk_id": hit.chunk.chunk_id,
+                        "retrieval_score": hit.score,
+                    }
+
+        combined_retrieved_text = "\n\n".join(unique_chunk_texts)
+        prep_rag = self.document_service.preprocessor.process_text(combined_retrieved_text)
+        rag_keywords_raw = self.document_service.keyword_extractor.extract_keywords(
+            text=prep_rag.cleaned_text,
+            method="tfidf",
+            top_k=max(10, min(25, requested_questions * 2)),
+            sentences=[s.cleaned for s in prep_rag.sentences],
+        )
+        rag_keywords = [k.keyword for k in rag_keywords_raw]
+        rag_entities = [{"text": ent["text"], "label": ent["label"]} for ent in prep_rag.all_entities]
+
+        top_n = max(requested_questions * 2 + 2, 8)
+        sent_extractor = SentenceExtractor(default_top_n=top_n)
+        imp_list = sent_extractor.extract_important_sentences(
+            text=prep_rag.cleaned_text,
+            sentences=prep_rag.sentences,
+            keywords=rag_keywords_raw,
+            top_n=top_n,
+        )
+
+        merged_sentences: List[Dict[str, Any]] = []
+        seen_imp: set[str] = set()
+        for item in imp_list:
+            norm_s = " ".join(item.sentence.lower().split())
+            if norm_s and norm_s not in seen_imp:
+                seen_imp.add(norm_s)
+                item_dict = item.to_dict()
+                prov = sentence_provenance.get(norm_s)
+                if prov is None:
+                    # Substring fallback matching against retrieved hits
+                    for hit in retrieved_hits:
+                        if norm_s in " ".join(hit.chunk.text.lower().split()):
+                            prov = {
+                                "source_document": hit.chunk.document_name,
+                                "source_chunk_id": hit.chunk.chunk_id,
+                                "retrieval_score": hit.score,
+                            }
+                            break
+                if prov is not None:
+                    item_dict.update(prov)
+                merged_sentences.append(item_dict)
+
+        return {
+            "chunks_count": len(retrieved_hits),
+            "extracted_text": combined_retrieved_text,
+            "total_sentences": prep_rag.total_sentences,
+            "original_sentences": [s.original for s in prep_rag.sentences],
+            "noun_chunks": prep_rag.all_noun_chunks,
+            "keywords": rag_keywords,
+            "entities": rag_entities,
+            "important_sentences": merged_sentences,
+            "rag_enabled": True,
+            "topic_query": topic_query,
+            "retrieval_mode": retrieval_mode,
+            "retrieved_chunks_count": len(retrieved_hits),
+            "total_indexed_chunks": len(all_chunks),
+            "sentence_provenance": sentence_provenance,
+            "retrieved_hits": retrieved_hits,
+        }
+
     @staticmethod
     def _batch_generate_questions(
         generator: QuestionGenerator,
@@ -218,31 +347,74 @@ class GenerationService:
             else preset_retries
         )
 
+        clean_topic = " ".join(str(request.topic_query or "").split())
+
+        requested_doc_ids: List[str] = []
         if request.document_id:
-            doc_record = self.document_service.get_document(request.document_id)
-            doc_name = doc_record.filename
-            source_text = doc_record.extracted_text
-            source_doc_id = doc_record.document_id
-            if (
-                doc_record.cached_phase1_bundle is not None
-                and len(doc_record.cached_phase1_bundle.get("important_sentences", []))
-                >= request.num_questions
-            ):
-                phase1_bundle = doc_record.cached_phase1_bundle
+            requested_doc_ids.append(request.document_id)
+        if request.document_ids:
+            for did in request.document_ids:
+                if did and did not in requested_doc_ids:
+                    requested_doc_ids.append(did)
+
+        if requested_doc_ids:
+            doc_records = [self.document_service.get_document(did) for did in requested_doc_ids]
+            source_entries = [
+                (rec.document_id, rec.filename, rec.extracted_text, rec)
+                for rec in doc_records
+            ]
+            source_doc_id = doc_records[0].document_id
+            doc_name = (
+                doc_records[0].filename
+                if len(doc_records) == 1
+                else ", ".join(r.filename for r in doc_records[:3])
+                + (f" (+{len(doc_records) - 3} more)" if len(doc_records) > 3 else "")
+            )
+            source_text = "\n\n".join(rec.extracted_text for rec in doc_records)
+            if clean_topic:
+                phase1_bundle = self._extract_rag_phase1_bundle(
+                    source_entries=source_entries,
+                    topic_query=clean_topic,
+                    retrieval_mode=request.retrieval_mode,
+                    retrieval_top_k=request.retrieval_top_k,
+                    requested_questions=request.num_questions,
+                )
+            elif len(doc_records) == 1:
+                doc_record = doc_records[0]
+                if (
+                    doc_record.cached_phase1_bundle is not None
+                    and len(doc_record.cached_phase1_bundle.get("important_sentences", []))
+                    >= request.num_questions
+                ):
+                    phase1_bundle = doc_record.cached_phase1_bundle
+                else:
+                    phase1_bundle = self._extract_chunked_phase1_bundle(
+                        full_text=source_text,
+                        requested_questions=request.num_questions,
+                    )
+                    doc_record.cached_phase1_bundle = phase1_bundle
             else:
                 phase1_bundle = self._extract_chunked_phase1_bundle(
                     full_text=source_text,
                     requested_questions=request.num_questions,
                 )
-                doc_record.cached_phase1_bundle = phase1_bundle
         else:
             source_text = str(request.raw_text or "").strip()
             doc_name = (request.document_name or "Study Notes").strip() or "Study Notes"
             source_doc_id = None
-            phase1_bundle = self._extract_chunked_phase1_bundle(
-                full_text=source_text,
-                requested_questions=request.num_questions,
-            )
+            if clean_topic:
+                phase1_bundle = self._extract_rag_phase1_bundle(
+                    source_entries=[("raw_text", doc_name, source_text, None)],
+                    topic_query=clean_topic,
+                    retrieval_mode=request.retrieval_mode,
+                    retrieval_top_k=request.retrieval_top_k,
+                    requested_questions=request.num_questions,
+                )
+            else:
+                phase1_bundle = self._extract_chunked_phase1_bundle(
+                    full_text=source_text,
+                    requested_questions=request.num_questions,
+                )
 
         candidate_cap = min(max(request.num_questions * 2 + 2, request.num_questions + 3), 50)
         max_q_per_sentence = 1 if len(phase1_bundle["important_sentences"]) >= request.num_questions else 2
@@ -307,6 +479,24 @@ class GenerationService:
                         max_retries=effective_retries,
                     )
                     mcq_dict = mcq_obj.to_dict()
+                    if phase1_bundle.get("rag_enabled"):
+                        norm_ctx = " ".join(pair.context.lower().split())
+                        prov = (phase1_bundle.get("sentence_provenance") or {}).get(norm_ctx)
+                        if prov is None:
+                            for hit in phase1_bundle.get("retrieved_hits") or []:
+                                if norm_ctx and norm_ctx in " ".join(hit.chunk.text.lower().split()):
+                                    prov = {
+                                        "source_document": hit.chunk.document_name,
+                                        "source_chunk_id": hit.chunk.chunk_id,
+                                        "retrieval_score": hit.score,
+                                    }
+                                    break
+                        if prov is not None:
+                            mcq_dict.update(prov)
+                        else:
+                            mcq_dict["source_document"] = doc_name
+                    else:
+                        mcq_dict["source_document"] = doc_name
 
                     if mcq_obj.status == "validated":
                         accepted_mcqs.append(mcq_dict)
@@ -363,6 +553,11 @@ class GenerationService:
             rejection_reasons_summary=dict(sorted(rejection_counts.items())),
             difficulty_filter_applied=request.difficulty,
             generation_time_seconds=elapsed,
+            rag_enabled=bool(phase1_bundle.get("rag_enabled", False)),
+            topic_query=phase1_bundle.get("topic_query"),
+            retrieval_mode=phase1_bundle.get("retrieval_mode"),
+            retrieved_chunks_count=int(phase1_bundle.get("retrieved_chunks_count", 0)),
+            total_indexed_chunks=int(phase1_bundle.get("total_indexed_chunks", 0)),
         )
 
         return GenerationResponse(

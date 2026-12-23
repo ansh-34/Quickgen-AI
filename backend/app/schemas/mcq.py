@@ -49,6 +49,9 @@ class QuestionResultDetail(BaseModel):
     difficulty: str
     explanation: str
     source_context: str
+    source_document: Optional[str] = None
+    source_chunk_id: Optional[str] = None
+    retrieval_score: Optional[float] = None
 
 
 class QuizSubmissionResponse(BaseModel):

@@ -1,0 +1,25 @@
+{
+  "corpus_chunks": 18,
+  "queries_count": 20,
+  "embedding_backend": "sentence-transformers/all-MiniLM-L6-v2",
+  "modes": {
+    "bm25": {
+      "recall_at_1_pct": 85.0,
+      "recall_at_3_pct": 90.0,
+      "mrr_at_5": 0.8767,
+      "mean_query_latency_ms": 0.072
+    },
+    "dense": {
+      "recall_at_1_pct": 90.0,
+      "recall_at_3_pct": 100.0,
+      "mrr_at_5": 0.9417,
+      "mean_query_latency_ms": 13.756
+    },
+    "hybrid": {
+      "recall_at_1_pct": 90.0,
+      "recall_at_3_pct": 95.0,
+      "mrr_at_5": 0.9375,
+      "mean_query_latency_ms": 13.144
+    }
+  }
+}

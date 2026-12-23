@@ -232,10 +232,29 @@ export default function ResultsPage() {
               </div>
 
               <div className="space-y-1.5 rounded-lg border border-border bg-muted/40 p-3.5 text-sm">
-                <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  <FileText className="h-3.5 w-3.5" />
-                  Explanation &amp; Supporting Context
-                </p>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                    <FileText className="h-3.5 w-3.5" />
+                    Explanation &amp; Supporting Context
+                  </p>
+                  {(item.source_chunk_id || item.source_document) && (
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {item.source_document && (
+                        <Badge variant="outline" className="text-[11px]">
+                          {item.source_document}
+                        </Badge>
+                      )}
+                      {item.source_chunk_id && (
+                        <Badge variant="secondary" className="text-[11px]">
+                          Chunk {item.source_chunk_id}
+                          {typeof item.retrieval_score === "number"
+                            ? ` · Rel ${item.retrieval_score.toFixed(2)}`
+                            : ""}
+                        </Badge>
+                      )}
+                    </div>
+                  )}
+                </div>
                 {item.explanation && <p className="text-foreground">{item.explanation}</p>}
                 {item.source_context && (
                   <p className="text-xs italic text-muted-foreground">

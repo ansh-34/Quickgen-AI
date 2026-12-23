@@ -29,7 +29,12 @@ import {
   uploadDocument,
 } from "@/lib/api-client";
 import { formatParamCount } from "@/lib/utils";
-import type { DifficultyOption, DocumentUploadResponse, SpeedModeOption } from "@/types/api";
+import type {
+  DifficultyOption,
+  DocumentUploadResponse,
+  RetrievalModeOption,
+  SpeedModeOption,
+} from "@/types/api";
 
 const generationFormSchema = z.object({
   model_id: z.string().min(1, "Please select a Transformer model."),
@@ -40,6 +45,8 @@ const generationFormSchema = z.object({
     .max(25, "Maximum 25 questions per quiz."),
   difficulty: z.enum(["Any", "Easy", "Medium", "Hard"]),
   speed_mode: z.enum(["fast", "balanced", "quality"]),
+  topic_query: z.string().max(200, "Topic query must be under 200 characters.").optional(),
+  retrieval_mode: z.enum(["hybrid", "dense", "bm25"]).optional(),
 });
 
 type GenerationFormValues = z.infer<typeof generationFormSchema>;
@@ -70,6 +77,8 @@ export default function GenerateQuizPage() {
       num_questions: 5,
       difficulty: "Any",
       speed_mode: "fast",
+      topic_query: "",
+      retrieval_mode: "hybrid",
     },
   });
 
@@ -161,12 +170,20 @@ export default function GenerateQuizPage() {
       return;
     }
     setGenerationError(null);
+    const trimmedTopic = values.topic_query?.trim();
     generateMutation.mutate({
       document_id: uploadedDoc.document_id,
       model_id: values.model_id,
       num_questions: Math.min(values.num_questions, maxAllowedQuestions),
       difficulty: values.difficulty as DifficultyOption,
       speed_mode: values.speed_mode as SpeedModeOption,
+      ...(trimmedTopic
+        ? {
+            topic_query: trimmedTopic,
+            retrieval_mode: (values.retrieval_mode || "hybrid") as RetrievalModeOption,
+            retrieval_top_k: 5,
+          }
+        : {}),
     });
   });
 
@@ -375,6 +392,39 @@ export default function GenerateQuizPage() {
                 </Select>
                 <p className="text-xs text-muted-foreground">
                   Fast mode uses 2 beams &amp; capped retries for quick turnaround.
+                </p>
+              </div>
+
+              {/* Focus Topic (Hybrid RAG) */}
+              <div className="space-y-2 sm:col-span-2">
+                <Label htmlFor="topic_query">Focus Topic (Hybrid RAG — Optional)</Label>
+                <Input
+                  id="topic_query"
+                  type="text"
+                  placeholder="e.g. Neural Networks & Backpropagation (leave blank for full document)"
+                  disabled={generateMutation.isPending}
+                  {...form.register("topic_query")}
+                />
+                <p className="text-xs text-muted-foreground">
+                  Retrieves matching document chunks via BM25 + MiniLM vectors before generating MCQs.
+                </p>
+              </div>
+
+              {/* Retrieval Mode */}
+              <div className="space-y-2">
+                <Label htmlFor="retrieval_mode">RAG Retrieval Mode</Label>
+                <Select
+                  id="retrieval_mode"
+                  aria-label="RAG retrieval mode"
+                  disabled={generateMutation.isPending}
+                  {...form.register("retrieval_mode")}
+                >
+                  <option value="hybrid">Hybrid (BM25 + Dense RRF)</option>
+                  <option value="dense">Dense Semantic (MiniLM)</option>
+                  <option value="bm25">Sparse Keyword (BM25)</option>
+                </Select>
+                <p className="text-xs text-muted-foreground">
+                  Used when a Focus Topic is specified above.
                 </p>
               </div>
             </div>

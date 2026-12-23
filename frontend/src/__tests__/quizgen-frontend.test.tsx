@@ -366,4 +366,115 @@ describe("QuizGen AI Frontend", () => {
       "/generate"
     );
   });
+
+  it("supports Hybrid RAG topic query submission and citation badges in results", async () => {
+    const file = new File(["ACID transactions ensure durability."], "dbms.txt", {
+      type: "text/plain",
+    });
+    apiMocks.uploadDocument.mockResolvedValue({
+      document_id: "doc_rag",
+      filename: "dbms.txt",
+      file_type: ".txt",
+      file_size_bytes: 512,
+      char_count: 300,
+      word_count: 45,
+      sentence_count: 5,
+      paragraph_count: 2,
+      keywords_preview: ["ACID", "transactions"],
+      suggested_max_questions: 5,
+      extracted_preview: "ACID transactions ensure durability...",
+      created_at: "2026-12-23T00:00:00Z",
+    });
+    apiMocks.generateQuiz.mockResolvedValue({
+      quiz_id: "quiz_rag",
+      document_id: "doc_rag",
+      document_name: "dbms.txt",
+      model_id: "flan-t5-base",
+      model_name: "FLAN-T5-base",
+      requested_questions: 2,
+      generated_count: 2,
+      rejected_count: 0,
+      validation_rate_pct: 100,
+      stats: {
+        chunks_processed: 2,
+        sentences_analyzed: 5,
+        candidate_questions_generated: 2,
+        total_mcqs_processed: 2,
+        accepted_mcqs: 2,
+        rejected_mcqs: 0,
+        validation_rate_pct: 100,
+        difficulty_distribution: { Medium: 2 },
+        rejection_reasons_summary: {},
+        difficulty_filter_applied: "Any",
+        generation_time_seconds: 1.5,
+        rag_enabled: true,
+        topic_query: "ACID transactions",
+        retrieval_mode: "hybrid",
+        retrieved_chunks_count: 2,
+        total_indexed_chunks: 4,
+      },
+      quiz_url: "/api/v1/quizzes/quiz_rag",
+    });
+
+    const { container } = renderWithQueryClient(<GenerateQuizPage />);
+    const fileInput = container.querySelector('input[type="file"]') as HTMLInputElement;
+    fireEvent.change(fileInput, { target: { files: [file] } });
+    expect(await screen.findByText(/dbms\.txt/i)).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText(/Focus Topic/i), {
+      target: { value: "ACID transactions" },
+    });
+    fireEvent.change(screen.getByLabelText(/RAG retrieval mode/i), {
+      target: { value: "dense" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Generate Quiz/i }));
+
+    await waitFor(() => {
+      expect(apiMocks.generateQuiz).toHaveBeenCalledWith({
+        document_id: "doc_rag",
+        model_id: "flan-t5-base",
+        num_questions: 5,
+        difficulty: "Any",
+        speed_mode: "fast",
+        topic_query: "ACID transactions",
+        retrieval_mode: "dense",
+        retrieval_top_k: 5,
+      });
+    });
+
+    currentParams = { quizId: "quiz_rag" };
+    apiMocks.fetchQuizResults.mockResolvedValue({
+      quiz_id: "quiz_rag",
+      document_name: "dbms.txt",
+      model_id: "flan-t5-base",
+      model_name: "FLAN-T5-base",
+      total_questions: 1,
+      correct_answers: 1,
+      incorrect_answers: 0,
+      unanswered_questions: 0,
+      score: 1,
+      percentage: 100,
+      submitted_at: "2026-12-23T00:05:00Z",
+      results: [
+        {
+          question_id: "q1",
+          index: 1,
+          question: "What guarantees database durability?",
+          options: ["ACID transactions", "TCP", "HTTP", "UDP"],
+          user_selected_answer: "ACID transactions",
+          correct_answer: "ACID transactions",
+          is_correct: true,
+          is_unanswered: false,
+          difficulty: "Medium",
+          explanation: "ACID transactions enforce durability.",
+          source_context: "ACID transactions ensure durability.",
+          source_document: "dbms.txt",
+          source_chunk_id: "doc_rag_c0",
+          retrieval_score: 0.98,
+        },
+      ],
+    });
+    renderWithQueryClient(<ResultsPage />);
+    expect(await screen.findByText(/Chunk doc_rag_c0 · Rel 0.98/i)).toBeInTheDocument();
+  });
 });

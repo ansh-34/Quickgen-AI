@@ -43,6 +43,7 @@ class StoredDocument:
     created_at: str
     expires_at: float
     cached_phase1_bundle: Optional[Dict[str, Any]] = field(default=None, repr=False)
+    cached_rag_retriever: Optional[Any] = field(default=None, repr=False)
 
 
 class DocumentService:
